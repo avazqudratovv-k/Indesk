@@ -148,7 +148,7 @@ describe("the limits line on the usage card", () => {
 
   it("prints the same numbers in Korean", () => {
     const html = render("ko", <UsageCardView state={{ status: "loading" }} onRetry={noop} />);
-    expect(html).toContain(`파일당 ${mb}MB, CSV ${rows}행, PDF ${server.max_pdf_pages}쪽, 하루 ${server.daily_runs_per_user}회 실행.`);
+    expect(html).toContain(`파일당 ${mb}MB, CSV ${rows}행, PDF ${server.max_pdf_pages}쪽, 하루 ${server.daily_runs_per_user}회까지 분석할 수 있습니다.`);
   });
 
   it.each([

@@ -4,6 +4,13 @@
 
 Upload a CSV or a PDF, ask a question, and get an answer made of checked claims with the evidence next to them. **Do not upload private or sensitive files.**
 
+> **한국어 요약**  
+> Indesk는 CSV나 PDF 파일을 올리고 질문하면, 주장마다 근거와 검증 결과를 함께 보여 주는 보고서를 만들어 주는 웹 서비스입니다.  
+> 에이전트 프레임워크 없이 직접 만든 상태 머신으로 에이전트 4개(계획, CSV 계산, PDF 검색, 검증) 중 파일에 맞는 3개를 실행하고, AI가 작성한 pandas 코드는 네트워크가 차단된 Docker 샌드박스에서만 실행합니다.  
+> PDF는 벡터 검색(pgvector)과 키워드 검색을 함께 사용해 찾고, 숫자와 인용문은 AI 모델이 아닌 코드로 근거와 다시 대조합니다.  
+> 기술 스택: Next.js, TypeScript, FastAPI, PostgreSQL(pgvector), Redis(RQ), Google Gemini, Docker Compose, nginx  
+> 배포 주소: https://indesk.uz (예시 보고서: https://indesk.uz/reports/example)
+
 | Home | Example report |
 |---|---|
 | ![Indesk home page](docs/screenshots/home.jpg) | ![Example report with verified claims](docs/screenshots/report.jpg) |
@@ -50,7 +57,7 @@ flowchart LR
 
 ## AI in this project
 - **One gateway, fallback chains.** All model calls go through one server-side module. Model IDs live in `api/config/models.toml`: a light chain and a main chain with 3 entries each. A timeout, error or HTTP 429 moves to the next model, within a 35 s budget per request.
-- **Four agents, run by our own typed state machine** (no agent framework; step cap 12, one retry per agent step):
+- **Four agents, three per run (Beaver for a CSV, Hound for a PDF), on our own typed state machine** (no agent framework; step cap 12, one retry per agent step):
   - **Owl** plans the run.
   - **Beaver** answers CSV questions: the model writes pandas code, the code runs in the sandbox, the numbers come from the whole file.
   - **Hound** answers PDF questions: hybrid retrieval (vector search on pgvector plus keyword search) over the PDF's chunks.
