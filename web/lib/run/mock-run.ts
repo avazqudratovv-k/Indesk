@@ -1,4 +1,4 @@
-// Scripted demo run for the Workspace run tab (ROADMAP 2.6a). Pure functions over mocks/run-script.json.
+// Scripted demo run for the Workspace run tab. Pure functions over mocks/run-script.json.
 // Nothing here reads the user's files or question, and nothing is measured: counts come from the script only.
 import { getMockRunScript } from "@/mocks";
 
@@ -20,7 +20,7 @@ export function getRunScript(scenario: RunScenario): RunEvent[] {
   return getMockRunScript(scenario);
 }
 
-// The mock report a finished scripted run opens (ROADMAP 2.7). A failed run produces no report.
+// The mock report a finished scripted run opens. A failed run produces no report.
 const reportHrefs: Record<RunScenario, string | null> = { answered: "/reports/rep_01", partial: "/reports/rep_04", failed: null };
 
 export function reportHrefFor(scenario: RunScenario): string | null {

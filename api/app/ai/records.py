@@ -24,7 +24,7 @@ def record_attempt(
     failure_kind: FailureKind | None = None,
     est_cost_usd: Decimal = Decimal(0),
 ) -> None:
-    """May raise; the gateway catches it. est_cost_usd stays 0 for text models (Decision #74: no
+    """May raise; the gateway catches it. est_cost_usd stays 0 for text models (no
     price table); only embedding calls set it, from the price in limits.toml."""
     with session_factory() as db, db.begin():
         db.add(

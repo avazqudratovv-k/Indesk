@@ -1,6 +1,6 @@
-// Checks that the Korean report prose has exactly the same numbers as the English (ROADMAP 2.7b).
+// Checks that the Korean report prose has exactly the same numbers as the English.
 // Every digit sequence (14.1, 2,410, 2019) found in a translated field must also appear in the English field, the same number of times.
-// Model for the real check in ROADMAP 3.11. Run: node scripts/check-report-numbers.mjs
+// Model for the real check. Run: node scripts/check-report-numbers.mjs
 import { readFileSync } from "node:fs";
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../mocks/${name}.json`, import.meta.url), "utf8")).records;

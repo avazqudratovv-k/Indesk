@@ -135,7 +135,7 @@ def pdf_rig(
     **limit_overrides: float,
 ) -> tuple[Rig, CapturingClient]:
     """The Ask flow on a PDF. Hashed fake vectors are close for texts that share words, so the
-    similarity floor is lowered; the real floor is tuned live in P14b."""
+    similarity floor is lowered; the real floor is tuned live."""
     limits = limits_with(**{"retrieval_min_similarity": 0.15, **limit_overrides})
     client = CapturingClient(list(steps), embed_steps=embed_steps or [])
     gateway = make_gateway(

@@ -1,4 +1,4 @@
-"""A run on a PDF (P14a part 2), end to end with the fake model client: Owl (code) -> Hound ->
+"""A run on a PDF, end to end with the fake model client: Owl (code) -> Hound ->
 the writer -> Cat's checks, the report with quotes and pages, the fallbacks and the safety rules.
 No network, no real Gemini."""
 

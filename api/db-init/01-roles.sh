@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs once, when the db volume is first created (docker-entrypoint-initdb.d), as the superuser.
-# Creates the two roles of DECISIONS #118: a migrator that owns the schema and an app role that can
+# Creates the two database roles: a migrator that owns the schema and an app role that can
 # only read and write rows. Passwords come from the container environment, never from this file.
 set -euo pipefail
 
@@ -16,7 +16,7 @@ CREATE ROLE indesk_migrator LOGIN PASSWORD :'migrator_password'
 CREATE ROLE indesk_app LOGIN PASSWORD :'app_password'
   NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
 
--- pgvector (P14): only a superuser may create it, so it is made here, once, on a fresh volume. Migration
+-- pgvector: only a superuser may create it, so it is made here, once, on a fresh volume. Migration
 -- 0005 then finds it. An existing volume needs the same statement by hand (see the migration).
 CREATE EXTENSION IF NOT EXISTS vector;
 

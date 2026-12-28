@@ -23,7 +23,7 @@ type Props = {
   onRunningChange: (running: boolean) => void;
 };
 
-// The live view of a scripted Ask run (ROADMAP 2.6a). Mounted once per Run press (keyed by the parent), so switching
+// The live view of a scripted Ask run. Mounted once per Run press (keyed by the parent), so switching
 // tabs keeps it. Nothing is sent anywhere and nothing is computed from the user's files.
 export default function RunLive({ run, scenario: initial, onBack, onRunningChange }: Props) {
   const t = useTranslations("workspace");

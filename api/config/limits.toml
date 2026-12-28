@@ -1,7 +1,7 @@
-# Product limits: the one place the server reads them from (ROADMAP 3.6). Every number names the doc it came from.
+# Product limits: the one place the server reads them from.
 # web/lib/workspace/validate.ts and web/mocks/plans.json still hold their own copies of some of these.
 
-# Largest upload in bytes, Free plan: 5 MB. DECISIONS #79 (replaces the 2 MB in the old DATA.md); DATA.md uploads.size.
+# Largest upload in bytes, Free plan: 5 MB.
 max_file_bytes = 5242880
 
 # Most data rows (header not counted) in a CSV, Free plan. Raised from 5,000 on 2026-10-27: the model sees only
@@ -9,19 +9,19 @@ max_file_bytes = 5242880
 # (messages, plans.json) states the same number.
 max_rows = 20000
 
-# Most columns in a CSV, Free plan. Owner decision for P5 (no doc gives a number).
+# Most columns in a CSV, Free plan.
 max_columns = 200
 
-# Uploads one user may attempt per hour (fixed window in Redis). Owner decision for P5; SECURITY.md risk 2.
+# Uploads one user may attempt per hour (fixed window in Redis). See SECURITY.md, risk 2.
 uploads_per_hour = 30
 
-# Longest display filename in characters. DATA.md uploads.filename "max 255 (rec)", accepted by DECISIONS #25.
+# Longest display filename in characters.
 max_filename_chars = 255
 
-# Hours an upload lives before the sweep deletes it. DATA.md uploads.expires_at "created_at + 24 h"; DECISIONS #15.
+# Hours an upload lives before the sweep deletes it.
 upload_ttl_hours = 24
 
-# Seconds between expiry sweeps. ROADMAP 3.16 "hourly and daily sweeps".
+# Seconds between expiry sweeps.
 sweep_interval_seconds = 3600
 
 # Model calls per UTC day, all users together. Counts every request to a model, fallback attempts included.
@@ -31,23 +31,23 @@ daily_calls_global = 600
 # Model calls per UTC day, one user.
 daily_calls_per_user = 50
 
-# Longest prompt (system + prompt) the gateway will send, in characters. Owner decision for P6; no doc gives a number.
+# Longest prompt (system + prompt) the gateway will send, in characters.
 # It stops a whole CSV from being sent by mistake: the model only sees column names, a sample and results.
 max_prompt_chars = 40000
 
-# --- Runs (P7) ---
+# --- Runs ---
 
-# Longest question in characters. DATA.md runs.question "max 1,000 (rec)"; DECISIONS #25, #80.
+# Longest question in characters.
 max_question_chars = 1000
 
-# Run requests one user may make per hour (fixed window in Redis; refused ones count too). Owner-approved proposal
-# for P7: a flood guard on top of the call caps. DATA.md also names 30 runs a day on paid plans (quota, P10).
+# Run requests one user may make per hour (fixed window in Redis; refused ones count too). A flood
+# guard on top of the call caps. Paid plans have a quota of 30 runs a day.
 runs_per_hour = 20
 
-# Most agent invocations in one run, retries included. AGENTS.md "Step cap 12"; DECISIONS #42.
+# Most agent invocations in one run, retries included.
 max_agent_steps = 12
 
-# Soft deadline of a run in seconds, checked before every step and every retry. Owner-approved proposal for P7.
+# Soft deadline of a run in seconds, checked before every step and every retry.
 # A model request already running is not interrupted (35 s budget), so the worst case is this plus 35 s.
 run_timeout_seconds = 180
 
@@ -64,8 +64,8 @@ reaper_interval_seconds = 60
 # A run younger than this is never called lost (the job is enqueued just after the row is committed).
 reaper_gone_grace_seconds = 30
 
-# Most tokens (in + out, summed from ai_calls) one run may use. Owner-approved proposal for P7: the web mock runs
-# use about 20,000, so this is 3x headroom. Stands in for the $0.05 cost cap, which needs a price table (DECISIONS #74).
+# Most tokens (in + out, summed from ai_calls) one run may use. The web mock runs
+# use about 20,000, so this is 3x headroom. Stands in for the $0.05 cost cap, which needs a price table.
 max_tokens_per_run = 60000
 
 # Live event streams one user may hold open at once.
@@ -80,7 +80,7 @@ sse_ping_seconds = 15
 # A stream closes after this many seconds; the browser reconnects with Last-Event-ID. Above run_hard_limit_seconds.
 sse_max_seconds = 330
 
-# --- Run quotas (P10a) ---
+# --- Run quotas ---
 #
 # HOW THE CAPS INTERACT. Two kinds of daily cap exist and both use the UTC day (app.core.clock.quota_day):
 #   - run caps (below): checked once, at POST /runs, before the run is created. Refused with DAILY_CAP_USER / DAILY_CAP_GLOBAL.
@@ -98,14 +98,14 @@ daily_runs_per_user = 10
 # Values set 2026-10-27 from Gemini Tier 1 limits; caps are a cost guard (about 150 runs/day worst case).
 daily_runs_global = 150
 
-# Answered or partial runs a Free-plan user gets in total, not per day (DATA.md usage_events; DECISIONS #195).
+# Answered or partial runs a Free-plan user gets in total, not per day.
 # Counted from usage_events. Failed, rejected, busy and not-answerable runs do not use one.
 # Values set 2026-10-27 from Gemini Tier 1 limits; caps are a cost guard (about 150 runs/day worst case).
 free_runs = 3
 
-# --- Ask agents (P8a) ---
+# --- Ask agents ---
 
-# What the model sees of the CSV. Owner-approved proposal for P8a; no doc gives numbers. The CSV is untrusted data,
+# What the model sees of the CSV. The CSV is untrusted data,
 # so the model gets column names, dtypes, a few cut-down sample rows and nothing else.
 # Sample rows shown to the model.
 profile_sample_rows = 5
@@ -116,14 +116,14 @@ profile_cell_chars = 40
 # Longest column name shown, in characters; longer names are cut (code then cannot use them: a limitation).
 profile_name_chars = 60
 
-# Largest computed result stored in agent_steps.payload, in bytes of JSON. DATA.md agent_steps.payload. A bigger result
+# Largest computed result stored in agent_steps.payload, in bytes of JSON. A bigger result
 # fails the run (analysis_failed) instead of being cut, because Cat cannot verify a cut value. The sandbox itself allows 1 MiB.
 max_stored_result_bytes = 65536
 
-# --- PDF in Ask (P14a) ---
+# --- PDF in Ask ---
 # The PDF size limit is max_file_bytes (5 MB), the same as a CSV. Parsing runs in the sandbox (pypdf).
 
-# Most pages in a PDF. One limit for everyone (owner answer to the P14 plan, Q2); the demo PDF is 5-30 pages.
+# Most pages in a PDF. One limit for everyone; the demo PDF is 5-30 pages.
 max_pdf_pages = 30
 
 # Most extracted characters in a PDF (about 5,000 a page). More is refused with PDF_TOO_MUCH_TEXT.
@@ -136,9 +136,9 @@ pdf_min_text_chars = 200
 pdf_min_page_chars = 20
 
 # Target characters of a chunk, and the characters shared with the next chunk. Chunks never cross a page.
-# Owner-approved proposal for P14 (plan section 3); to be tuned on the demo PDF in P14b.
+# To be tuned on the demo PDF.
 # chunk_chars may not pass 3,000 (the server refuses to start): the embedding model reads 8,192 tokens at most
-# per text (Google's model page; owner answer in P14b), and Korean can cost about a token a character.
+# per text (Google's model page), and Korean can cost about a token a character.
 chunk_chars = 1000
 chunk_overlap_chars = 150
 
@@ -146,15 +146,15 @@ chunk_overlap_chars = 150
 # so. Never truncated (a cut text would make a vector of something the passage does not say). At most 6,000.
 embed_chunk_max_tokens = 6000
 
-# --- PDF search (P14a part 2) ---
+# --- PDF search ---
 
 # Embedding tokens (document chunks + question) one run may use, on top of max_tokens_per_run (embedding tokens are NOT
-# counted there). A PDF whose chunks need more than this is searched by keywords only. Owner-approved proposal for P14a;
+# counted there). A PDF whose chunks need more than this is searched by keywords only.
 # about 40,000 tokens for a 30-page English PDF, up to about 205000 for dense Korean (budget 250000).
 max_embed_tokens_per_run = 250000
 
 # Price of embedding input in USD per 1M tokens, used for the cost estimate in ai_calls.est_cost_usd.
-# FROM GOOGLE'S PRICE PAGE, NOT MEASURED. The owner re-checks it in P14b.
+# FROM GOOGLE'S PRICE PAGE, NOT MEASURED.
 embed_usd_per_million_tokens = 0.20
 
 # Hybrid search: take this many nearest chunks by meaning (vector) and this many by words (full text), fuse them with
@@ -166,7 +166,7 @@ retrieval_rrf_k = 60
 
 # Score floor. A chunk found by meaning counts only with cosine similarity at or above this; a chunk found by words
 # counts only if it holds at least retrieval_min_terms of the question's words. If nothing passes, the run ends
-# not_answerable with no writer call. NOT TUNED: 0.5 is a guess for gemini-embedding-2, to be measured in P14b.
+# not_answerable with no writer call. NOT TUNED: 0.5 is a guess for gemini-embedding-2, to be measured.
 retrieval_min_similarity = 0.5
 retrieval_min_terms = 2
 
@@ -175,7 +175,7 @@ retrieval_min_terms = 2
 # When Owl's plan, after its one retry, names a column the file does not have, the run ends not_answerable
 # (csv_missing_column) - unless that name is a near-miss of a real column (similarity at or above this, on names
 # of 4 or more characters; shorter names must match exactly after normalizing). A near-miss is a model slip, not a
-# missing column, so the run still fails as bad_model_output. Owner decision 2026-10-31.
+# missing column, so the run still fails as bad_model_output.
 column_match_similarity = 0.85
 
 # --- Daily purge ---
@@ -191,27 +191,27 @@ purge_no_report_days = 30
 ai_calls_retention_days = 90
 
 # A used or expired email token (password reset, sign-up verification) is deleted this many days after it was used
-# or expired. Owner decision 2026-11-02.
+# or expired.
 email_token_retention_days = 7
 
 # --- Email ---
 
 # Emails the whole site may queue per UTC day (password reset and verification together). Over it, the request
 # still answers normally but nothing is sent. Resend's Free plan allows 100 a day and 3,000 a month (resend.com/pricing,
-# read 2026-11-02), so 50 leaves room. Owner decision 2026-11-02.
+# read 2026-11-02), so 50 leaves room.
 email_daily_global = 50
 
 # --- Read and delete limits ---
 
 # GET /reports, /reports/{id}, /uploads and /uploads/{id} one user may make per minute, together (fixed window in
-# Redis). A flood guard. If Redis is down reads still work (fail open). Owner decision 2026-10-31.
+# Redis). A flood guard. If Redis is down reads still work (fail open).
 reads_per_minute = 120
 
 # DELETE /reports/{id} and /uploads/{id} one user may make per hour, together. If Redis is down deletes are refused
-# with 503 (fail closed). Owner decision 2026-10-31.
+# with 503 (fail closed).
 deletes_per_hour = 30
 
-# Files per slot of a run. DECISIONS #80 (owner answers for task 2.5). Not enforced by uploads (one file per request);
+# Files per slot of a run. Not enforced by uploads (one file per request);
 # POST /runs reads these. Ask takes ONE CSV in v1 (more is refused with TOO_MANY_FILES).
 [files_per_slot]
 files = 1

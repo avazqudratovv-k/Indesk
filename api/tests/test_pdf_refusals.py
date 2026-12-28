@@ -1,4 +1,4 @@
-"""Every way a PDF upload is refused (P14b): the code, and that a refusal leaves NOTHING behind: no
+"""Every way a PDF upload is refused: the code, and that a refusal leaves NOTHING behind: no
 model call (no ai_calls row), no usage event or counter, no upload, page or chunk row, no stored
 file. A refused PDF is also never a used free run (an upload is not a run).
 

@@ -1,4 +1,4 @@
-"""The text of an uploaded PDF, kept for search (P14). Both tables belong to one upload and go
+"""The text of an uploaded PDF, kept for search. Both tables belong to one upload and go
 with it:
 the sweep and the owner's delete remove these rows when they remove the file (the upload row stays,
 so the cascade alone never fires). `chunks.embedding` is filled during a run (part 2), so it is NULL
@@ -20,7 +20,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, created_at_col, uuid_pk
 
-# Vector size of chunks.embedding (owner answer to the P14 plan, Q1): 768, asked from the model with
+# Vector size of chunks.embedding: 768, asked from the model with
 # outputDimensionality. NOT VERIFIED against the live model; if it cannot return 768, a follow-up
 # migration changes the column before any production data exists.
 EMBEDDING_DIM = 768

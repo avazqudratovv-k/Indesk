@@ -19,7 +19,7 @@
   gap: 10px 18px;
 }
 
-/* Stands in for the board's Share and Style & download buttons, which are not built yet (ROADMAP 2.8, 2.9). */
+/* Stands in for the board's Share and Style & download buttons, which are not built yet. */
 .later {
   margin: 0;
   font-size: 13.5px;

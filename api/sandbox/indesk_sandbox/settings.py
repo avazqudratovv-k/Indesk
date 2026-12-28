@@ -11,7 +11,7 @@ MAX_CODE_CHARS = 100_000
 MAX_RESULT_BYTES = 1024 * 1024  # serialized `result`
 MAX_STREAM_BYTES = 64 * 1024  # captured stdout, and stderr, each
 MAX_CONCURRENT_JOBS = 2
-# PDF parse jobs (P14a) run in the separate parser container (parser_server.py): one at a time.
+# PDF parse jobs run in the separate parser container (parser_server.py): one at a time.
 # A second parse is answered "unavailable" at once. It never takes a pandas run's slot: another
 # process.
 MAX_CONCURRENT_PARSE_JOBS = 1
@@ -34,7 +34,7 @@ TEST_MODE_VARIABLE = "SANDBOX_TEST_MODE"
 OUTCOME_CODES = frozenset(
     {
         "timeout", "memory", "forbidden", "runtime", "output_too_large", "bad_input",
-        # PDF parse jobs only (P14a):
+        # PDF parse jobs only:
         "encrypted", "too_many_pages", "too_much_text", "unreadable",
     }
 )  # fmt: skip

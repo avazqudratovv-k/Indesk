@@ -15,7 +15,7 @@ const outcomes: Outcome[] = [
 ];
 
 // `real` is set next to a real run: the board's "counts as a run" tags and the "not used up" sentence of the Failed card
-// are left out there, because nothing in the data says whether a run was counted (deviation D5, restored in P10).
+// are left out there, because nothing in the data says whether a run was counted.
 export default function OutcomeCards({ real = false }: { real?: boolean }) {
   const t = useTranslations("workspace");
   return (

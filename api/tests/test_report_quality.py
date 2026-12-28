@@ -1,4 +1,4 @@
-"""Report quality (P9 follow-up): column names as words, unique row labels, thousands separators
+"""Report quality: column names as words, unique row labels, thousands separators
 in claim text, and the combined-total plan field. No database except the Owl flow tests; no model."""
 
 # ruff: noqa: E501  # one assertion per line reads better than wrapped ones

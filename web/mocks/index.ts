@@ -1,4 +1,4 @@
-// Typed read functions over web/mocks/*.json (ROADMAP 1.7). Screens call these until the API exists (section 4 swaps them).
+// Typed read functions over web/mocks/*.json. Screens call these until the API exists.
 import { DEMO_LIMITS } from "@/lib/limits";
 import type { ArtifactDetail, ArtifactRecord } from "@/lib/run/artifacts";
 import type { RunEvent, RunScenario } from "@/lib/run/mock-run";
@@ -93,12 +93,12 @@ export function getMockCustomPlanOffer(): CustomPlanOffer {
   return customPlanOffer;
 }
 
-// Scripted demo run for the Workspace run tab (ROADMAP 2.6a). Not measured, not from the user's files.
+// Scripted demo run for the Workspace run tab. Not measured, not from the user's files.
 export function getMockRunScript(scenario: RunScenario): RunEvent[] {
   return (runScriptFile.records as Record<RunScenario, RunEvent[]>)[scenario];
 }
 
-// What each agent produced in that scripted run (ROADMAP 2.6b). Also invented, also not from the user's files.
+// What each agent produced in that scripted run. Also invented, also not from the user's files.
 export function getMockRunArtifacts(scenario: RunScenario): ArtifactRecord {
   return (runArtifactsFile.records as unknown as Record<RunScenario, ArtifactRecord>)[scenario];
 }

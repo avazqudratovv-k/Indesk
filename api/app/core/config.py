@@ -26,7 +26,7 @@ MAX_EMAIL_FROM_CHARS = 200
 _FROM_ADDRESS = r"[^<>@\s]{1,64}@[^<>@\s]+\.[^<>@\s]+"
 EMAIL_FROM_PATTERN = re.compile(rf"^(?:{_FROM_ADDRESS}|[^<>@]{{1,100}} <{_FROM_ADDRESS}>)$")
 LIMITS_FILE = Path(__file__).resolve().parents[2] / "config" / "limits.toml"
-MAX_CHUNK_CHARS = 3000  # ceiling for chunk_chars, checked at startup (embedding input cap, P14b)
+MAX_CHUNK_CHARS = 3000  # ceiling for chunk_chars, checked at startup (embedding input cap)
 MAX_EMBED_CHUNK_TOKENS = 6000  # below the model's 8,192-token input cap
 
 
@@ -46,7 +46,7 @@ class Limits(BaseModel):
     daily_calls_per_user: PositiveInt
     max_prompt_chars: PositiveInt
     files_per_slot: dict[str, PositiveInt]
-    # Runs (P7). Each number names its source in limits.toml.
+    # Runs.
     max_question_chars: PositiveInt
     runs_per_hour: PositiveInt
     max_agent_steps: PositiveInt
@@ -60,24 +60,24 @@ class Limits(BaseModel):
     sse_poll_seconds: PositiveFloat
     sse_ping_seconds: PositiveFloat
     sse_max_seconds: PositiveFloat
-    # Run quotas (P10a). PLACEHOLDERS: the owner replaces them after reading Google's rate limits.
+    # Run quotas. PLACEHOLDERS: replace them after reading Google's rate limits.
     daily_runs_per_user: PositiveInt
     daily_runs_global: PositiveInt
     free_runs: NonNegativeInt
-    # Ask agents (P8a).
+    # Ask agents.
     profile_sample_rows: PositiveInt
     profile_sample_columns: PositiveInt
     profile_cell_chars: PositiveInt
     profile_name_chars: PositiveInt
     max_stored_result_bytes: PositiveInt
-    # PDF (P14a).
+    # PDF.
     max_pdf_pages: PositiveInt
     max_pdf_chars: PositiveInt
     pdf_min_text_chars: PositiveInt
     pdf_min_page_chars: PositiveInt
     chunk_chars: PositiveInt
     chunk_overlap_chars: NonNegativeInt
-    # PDF search and embeddings (P14a part 2).
+    # PDF search and embeddings.
     max_embed_tokens_per_run: PositiveInt
     embed_usd_per_million_tokens: PositiveFloat
     retrieval_vector_k: PositiveInt
@@ -105,8 +105,8 @@ class Limits(BaseModel):
 
     @model_validator(mode="after")
     def _chunks_fit_the_embedding_model(self) -> "Limits":
-        # The embedding model reads at most 8,192 tokens per text (Google's model page, owner answer
-        # P14b Q3). At one token per character, the worst case for Korean, 3,000 characters stay
+        # The embedding model reads at most 8,192 tokens per text (Google's
+        # model page). At one token per character, the worst case for Korean, 3,000 characters stay
         # well under it. A bigger chunk size stops the server at startup.
         if self.chunk_chars > MAX_CHUNK_CHARS:
             raise ValueError(f"chunk_chars must be at most {MAX_CHUNK_CHARS}")
@@ -156,7 +156,7 @@ class Settings(BaseSettings):
     # The origin that links in emails point to, such as https://indesk.uz. Never taken from a
     # request. Required in production; development and tests fall back to localhost.
     app_base_url: str | None = None
-    # When on, POST /runs needs a verified email (Prompt 5). Off by default; flipped by the owner.
+    # When on, POST /runs needs a verified email. Off by default.
     email_verification_required: bool = False
     # Absolute session length from login (SESSION_MAX_SECONDS); a refresh never extends past it.
     session_max_seconds: PositiveInt = 21600
@@ -166,9 +166,9 @@ class Settings(BaseSettings):
     trusted_proxies: Annotated[list[str], NoDecode] = []
     # Where the sandbox service listens (only the worker shares a network with it).
     sandbox_url: str = "http://sandbox:8080"
-    parser_url: str = "http://parser:8080"  # the PDF parser service (P14a); not the sandbox
+    parser_url: str = "http://parser:8080"  # the PDF parser service; not the sandbox
     # DEV ONLY: lets a developer watch a run end to end with scripted agents and no Gemini. Honoured
-    # only when app_env is "development" (like the web dev_session cookie, DECISIONS #67). Never set
+    # only when app_env is "development" (like the web dev_session cookie). Never set
     # in compose.yaml (a test checks); a developer sets it in their own api/.env.
     runs_dev_stub: bool = False
     # Where uploaded files live. A named volume shared by the api and the worker.

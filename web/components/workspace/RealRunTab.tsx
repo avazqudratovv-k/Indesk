@@ -6,7 +6,7 @@ import RealRunView from "./run/RealRunView";
 import type { LiveRunApi } from "./run/use-live-run";
 import styles from "./RunTab.module.css";
 
-// The run tab for real runs (ROADMAP 4.3): the live view of the person's latest run, or the "nothing yet" card.
+// The run tab for real runs: the live view of the person's latest run, or the "nothing yet" card.
 export default function RealRunTab({ live, onBack, onAskInstead }: { live: LiveRunApi; onBack: () => void; onAskInstead: (text: string) => void }) {
   const t = useTranslations("workspace");
   if (!live.run) {

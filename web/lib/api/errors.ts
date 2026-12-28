@@ -52,7 +52,7 @@ export class ApiError extends Error {
   readonly code: ApiErrorCode;
   // Seconds from the Retry-After header, when the server sent a usable one.
   readonly retryAfter?: number;
-  // Only on RUN_ACTIVE: the run that is in the way (additive field of the error body, DECISIONS #257).
+  // Only on RUN_ACTIVE: the run that is in the way (additive field of the error body).
   readonly runId?: string;
   // Only on TOO_MANY_ROWS: the rows the server counted and the limit it applied (additive fields of the error body).
   readonly rowLimit?: RowLimit;

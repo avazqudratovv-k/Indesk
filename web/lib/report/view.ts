@@ -1,4 +1,4 @@
-// Pure helpers for the Report screen (ROADMAP 2.7). Numbers shown here come from the report data; nothing is calculated by a model.
+// Pure helpers for the Report screen. Numbers shown here come from the report data; nothing is calculated by a model.
 import type { Claim, ClaimStatus, Evidence, EvidenceType } from "@/lib/types";
 
 export type EvidenceTable = { headers: string[]; rows: string[][] };

@@ -2,7 +2,7 @@ import { apiClient } from "@/lib/api/client";
 
 // GET /api/usage. `free` is null unless the person is on the Free plan; it is also null whenever the numbers cannot be
 // trusted (request failed, or the body is not the expected shape). The screen then shows no number at all: never a
-// stale or a default count (the count is decided on the server, DECISIONS #246).
+// stale or a default count (the count is decided on the server).
 export type Usage = { plan: string; free: { total: number; left: number } | null };
 
 type Request = <T>(path: string, init?: { signal?: AbortSignal }) => Promise<T>;

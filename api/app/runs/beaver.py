@@ -1,6 +1,6 @@
 """Beaver, the analyst (Ask). One main-chain model call writes pandas code for Owl's plan; the code
 runs ONLY in the sandbox (AST check on, no network, CPU and memory limits); the result is checked
-against ComputedResult and stored, with the code, on the final line's payload for Cat (P9).
+against ComputedResult and stored, with the code, on the final line's payload for Cat.
 
 The model's code is untrusted. This module never executes it: `ast.parse` below only reads it, so a
 syntax slip is a bad model output (retried once) and not the sandbox's `bad_input` (which the
@@ -46,7 +46,7 @@ from app.sandbox_client import SandboxError
 
 # A ranking can only be checked by Cat against other rows (cat_checks: at least 2 rows), so a rank
 # plan always asks Beaver for at least this many, even for "which station has the most" (found in
-# the first P9 live run, where top_n=1 left a correct "most" claim unverified).
+# the first live run, where top_n=1 left a correct "most" claim unverified).
 MIN_RANK_ROWS = 5
 
 _SANDBOX_HINTS = {

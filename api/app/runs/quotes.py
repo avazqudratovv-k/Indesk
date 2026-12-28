@@ -1,4 +1,4 @@
-"""Matching a quote against the stored text of a PDF (P14a part 2). Pure functions, no model.
+"""Matching a quote against the stored text of a PDF. Pure functions, no model.
 
 The match key of a text: NFKC, soft hyphens and zero-width characters removed, a hyphen at a line
 end rejoined to the next word when that word starts in lowercase ("inter-\\nnational"), then ALL

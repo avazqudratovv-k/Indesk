@@ -1,4 +1,4 @@
-"""Shapes handed between the agents of the PDF flow (P14a part 2). Owl's step is code, Hound's
+"""Shapes handed between the agents of the PDF flow. Owl's step is code, Hound's
 result carries the passages to the writer. None of this is sent to the browser; the payloads stored
 on the trace lines hold counts, pages and scores, never passage text."""
 

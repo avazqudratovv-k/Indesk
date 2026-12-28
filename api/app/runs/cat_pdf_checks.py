@@ -1,4 +1,4 @@
-"""Cat's checks for claims about a PDF, all in CODE (P14a part 2). No model decides whether a claim
+"""Cat's checks for claims about a PDF, all in CODE. No model decides whether a claim
 is verified.
 
 "Verified" here means: the quote the writer gave is on the page it cited (word for word, after the

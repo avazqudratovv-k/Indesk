@@ -1,4 +1,4 @@
-// Picks the prose of a report for the site language (ROADMAP 2.7b). Any field the translation leaves out keeps the original text.
+// Picks the prose of a report for the site language. Any field the translation leaves out keeps the original text.
 import { defaultLocale, type Locale } from "@/i18n/config";
 import type { Claim, Evidence, Report, ReportSummary } from "@/lib/types";
 

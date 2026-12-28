@@ -1,4 +1,4 @@
-"""document_pages and chunks for PDF search (P14a), with the pgvector extension
+"""document_pages and chunks for PDF search, with the pgvector extension
 
 Revision ID: 0005
 Revises: 0004

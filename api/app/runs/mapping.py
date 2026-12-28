@@ -13,7 +13,7 @@
 | sandbox bad_input               | input_unusable      | failed      | no  |
 | sandbox unavailable             | sandbox_unavailable | failed      | yes |
 
-P10 treats daily_cap_user, daily_cap_global and model_busy as "busy today". Nothing here has run
+The web treats daily_cap_user, daily_cap_global and model_busy as "busy today". Nothing here ran
 against real Gemini; the gateway outcomes are the ones its fake-client tests produce."""
 
 from app.ai.gateway import GatewayError

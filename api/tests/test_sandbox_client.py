@@ -176,7 +176,7 @@ def test_nothing_about_the_code_or_the_data_is_logged(
     assert len(sandbox_lines) == 1  # one line: job id, outcome, duration
 
 
-# ---- parse_pdf (P14a) ----
+# ---- parse_pdf ----
 
 PDF_BYTES = b"%PDF-1.4 PDF-CANARY-4e8b"
 

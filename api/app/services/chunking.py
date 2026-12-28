@@ -1,4 +1,4 @@
-"""Page text to chunks (P14). Pure functions: no database, no model.
+"""Page text to chunks. Pure functions: no database, no model.
 
 A chunk is a slice of ONE page: it never crosses a page boundary, so its page number is exact, and
 `page_text[start:end]` is the chunk text. Offsets count characters of the stored (cleaned, NFC) page

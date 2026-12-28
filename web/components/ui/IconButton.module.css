@@ -19,7 +19,7 @@
   border-color: var(--ink);
 }
 
-/* 40 px on desktop, 44 px touch target on mobile (DECISIONS #53). */
+/* 40 px on desktop, 44 px touch target on mobile. */
 @media (max-width: 760px) {
   .iconBtn {
     width: 44px;

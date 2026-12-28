@@ -24,7 +24,7 @@ const visibleTabs = (signedIn: boolean) => {
 };
 
 // Floating pill: the active tab is a chip with icon and label, the others show the icon only.
-// Today: Home, Workspace, Plans. My comes back with `built: true` in nav-items.ts (DECISIONS #62).
+// Today: Home, Workspace, Plans. My comes back with `built: true` in nav-items.ts.
 export default function TabBar() {
   const t = useTranslations("tabBar");
   const pathname = usePathname();

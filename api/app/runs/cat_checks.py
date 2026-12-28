@@ -1,4 +1,4 @@
-"""Cat's checks, all in code (P9). No model decides whether a claim is verified.
+"""Cat's checks, all in code. No model decides whether a claim is verified.
 
 What "verified" means: the numbers and the row label in the sentence match the cells it cites in
 the COMPUTED TABLE that Beaver produced, and that calculation used every row of the file. It does

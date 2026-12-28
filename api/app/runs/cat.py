@@ -1,12 +1,12 @@
 """Cat, the critic (Ask). The verdicts are CODE (cat_checks); the one model call here only writes
 the sentences, from Beaver's computed table, and cites the cells they rely on.
 
-Budget: exactly ONE gateway call, with NO executor retry (a deliberate exception to DECISIONS #42,
-owner decision P9). A failure ends the run with the mapped reason and no report.
+Budget: exactly ONE gateway call, with NO executor retry (a deliberate
+exception to the usual one retry). A failure ends the run with the mapped reason and no report.
 
 An empty result table has nothing to write about: no model call, the run ends `not_answerable`.
 
-NOT VERIFIED against real Gemini until the P9 live runs: tested with the fake gateway."""
+Tested with the fake gateway."""
 
 import dataclasses
 from collections.abc import Callable

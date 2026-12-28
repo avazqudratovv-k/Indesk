@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import section from "./HomeSection.module.css";
 import styles from "./HomeTrust.module.css";
 
-// These are product rules from the spec (docs/ai/SPEC.md), not statistics or certifications.
+// These are product rules from the spec, not statistics or certifications.
 const keys = ["files", "sandbox", "evidence", "instructions"] as const;
 
 export default function HomeTrust() {

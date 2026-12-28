@@ -1,4 +1,4 @@
-"""The seam P8 and P9 plug into. A Flow chooses the next Agent; an Agent does one step and reports
+"""The seam the agents plug into. A Flow chooses the next Agent; an Agent does one step and reports
 a result. The executor (app.runs.executor) owns the state machine, the limits and the writes, so
 a new agent or flow never touches them.
 

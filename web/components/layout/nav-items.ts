@@ -1,7 +1,7 @@
-// One list drives the desktop links; the mobile tab bar picks its own subset (DECISIONS #62).
+// One list drives the desktop links; the mobile tab bar picks its own subset.
 export type NavKey = "home" | "workspace" | "people" | "myReports" | "plans";
 
-// `built: false` hides the link (nav and tab bar) and makes the page answer 404 until the page exists (P11 B1).
+// `built: false` hides the link (nav and tab bar) and makes the page answer 404 until the page exists.
 // To bring a page back, flip its flag to true.
 export type NavItem = { key: NavKey; href: string; signedInOnly: boolean; built: boolean };
 
@@ -18,7 +18,7 @@ export function visibleNavItems(signedIn: boolean, items: NavItem[] = navItems):
   return items.filter((item) => item.built && (signedIn || !item.signedInOnly));
 }
 
-// Pages that have no nav link but are not built either (the shared report view, ROADMAP later).
+// Pages that have no nav link but are not built either (the shared report view).
 const hiddenPages = ["/s"];
 
 // A page that is not built answers 404 (used by app/people, app/my and app/s).

@@ -1,4 +1,4 @@
-"""A size said in words ("about a million more") in the report text or a claim (P14b), on the CSV
+"""A size said in words ("about a million more") in the report text or a claim, on the CSV
 and the PDF path. The sentence is dropped or the claim is not verified, and the run payload keeps
 only a counter and a reason code. Fake client only."""
 

@@ -27,7 +27,7 @@ class Report(Base):
     owner_id: Mapped[uuid.UUID] = mapped_column(index=True)
     mode: Mapped[str] = mapped_column(Text)  # copied from the run
     title: Mapped[str] = mapped_column(Text)
-    summary_json: Mapped[dict[str, Any]] = mapped_column(JSONB)  # shape per mode, see DATA.md
+    summary_json: Mapped[dict[str, Any]] = mapped_column(JSONB)  # shape per mode
     # Computed in code from the claim statuses; null when the critic did not run.
     confidence: Mapped[str | None] = mapped_column(Text)
     verified_count: Mapped[int] = mapped_column(default=0, server_default=sql_text("0"))
@@ -91,7 +91,7 @@ class Claim(Base):
     evidence_refs: Mapped[list[str]] = mapped_column(
         ARRAY(Text), default=list, server_default=sql_text("'{}'::text[]")
     )
-    ko: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # {"text": ...}, DATA.md claims.ko
+    ko: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # {"text": ...}
 
     __table_args__ = (
         ForeignKeyConstraint(

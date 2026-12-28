@@ -1,4 +1,4 @@
-"""Shapes for Cat (P9). `ClaimsOut` is what the writer model returns: FLAT (parallel lists, no
+"""Shapes for Cat. `ClaimsOut` is what the writer model returns: FLAT (parallel lists, no
 nested model, no pattern in the JSON schema) like OwlPlan and BeaverCode. The rest is built by code.
 
 The writer's text is UNTRUSTED model output: Cat checks and scrubs it before anything is stored."""
@@ -103,7 +103,7 @@ class ClaimRow(BaseModel):
     status: ClaimStatus
     computed_value: str | None
     evidence_refs: list[str]
-    # Document claims (P14a part 2); an Ask claim keeps the defaults.
+    # Document claims; an Ask claim keeps the defaults.
     origin: ClaimOrigin = ClaimOrigin.ANSWER
     doc_quote: str | None = None
     doc_location: str | None = None  # "p12"

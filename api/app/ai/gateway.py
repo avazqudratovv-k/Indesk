@@ -48,7 +48,7 @@ _CALL_STATUS = {
 }
 
 
-# The chain a request uses when the caller does not name a job class (DECISIONS #27, #28).
+# The chain a request uses when the caller does not name a job class.
 PURPOSE_CLASS: dict[AiPurpose, JobClass] = {
     AiPurpose.ROUTE: JobClass.LIGHT,
     AiPurpose.PLAN: JobClass.LIGHT,

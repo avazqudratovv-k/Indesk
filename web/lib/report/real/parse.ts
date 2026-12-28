@@ -73,7 +73,7 @@ function parseEvidence(value: unknown, runId: string): Evidence | null {
   const type = EVIDENCE_TYPES.find((candidate) => candidate === value.type);
   if (!id || !ref || !type) return null;
   const payload = value.payload;
-  // Only the keys the real screen uses are kept. `code` is never kept: v1 shows no code (DECISIONS #225).
+  // Only the keys the real screen uses are kept. `code` is never kept: v1 shows no code.
   const kept: Record<string, unknown> = {
     tool: str(payload.tool) ?? undefined,
     rows_used: count(payload.rows_used) ?? undefined,

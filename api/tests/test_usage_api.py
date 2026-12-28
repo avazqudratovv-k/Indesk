@@ -1,4 +1,4 @@
-"""GET /api/usage: counts and the plan name, nothing else (#74)."""
+"""GET /api/usage: counts and the plan name, nothing else."""
 
 import json
 from pathlib import Path

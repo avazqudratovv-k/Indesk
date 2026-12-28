@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-MAX_CODE_CHARS = 6000  # also the cap on the code stored in the payload (owner decision, P8a)
+MAX_CODE_CHARS = 6000  # also the cap on the code stored in the payload
 MAX_RESULT_ROWS = 50
 MAX_RESULT_COLUMNS = 20
 
@@ -65,7 +65,7 @@ class BeaverCode(BaseModel):
 class ComputedResult(BaseModel):
     """The `result` the sandbox returns, checked before it is stored. Numbers are computed by the
     code in the sandbox; strings are cut-down labels (they can come from CSV cells), capped, and
-    must still be treated as untrusted data by whoever reads them (Cat, in P9)."""
+    must still be treated as untrusted data by whoever reads them (Cat)."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 

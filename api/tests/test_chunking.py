@@ -1,4 +1,4 @@
-"""Chunking (P14): pure functions. The rules the retrieval and the quote check rely on."""
+"""Chunking: pure functions. The rules the retrieval and the quote check rely on."""
 
 import random
 

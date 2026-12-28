@@ -24,7 +24,7 @@ services:
       - "127.0.0.1:8000:8000"
     networks:
       - default
-      - parse_net # reaches the parser service only (P14a); the sandbox is not on this network
+      - parse_net # reaches the parser service only; the sandbox is not on this network
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -95,7 +95,7 @@ services:
       retries: 5
       start_period: 10s
 
-  # Runs model-written pandas code (ROADMAP 3.7). THE CONTAINER IS THE SECURITY BOUNDARY: no network,
+  # Runs model-written pandas code. THE CONTAINER IS THE SECURITY BOUNDARY: no network,
   # read-only root, no capabilities, hard memory/process/CPU limits. The kernel is shared with the
   # host, so this narrows the risk; it does not remove it. Nothing is mounted and it gets no
   # environment at all: no env_file, no DATABASE_URL, no AUTH_SECRET. tests/test_compose_sandbox.py
@@ -123,7 +123,7 @@ services:
       retries: 5
       start_period: 5s
 
-  # Reads uploaded PDFs for the api (P14a). The SAME image as the sandbox with a parse-only entrypoint: it
+  # Reads uploaded PDFs for the api. The SAME image as the sandbox with a parse-only entrypoint: it
   # serves only /parse-pdf and /health (no /run), and no model-written code ever reaches it. Same hardening as
   # the sandbox, on its own internal network shared with the api only (parse_net), so the sandbox that runs
   # model code has no route to the api and the parser has no route to db, redis, the sandbox or the internet.

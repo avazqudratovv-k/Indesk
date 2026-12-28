@@ -12,7 +12,7 @@ export function isKnownReason(value: string): value is Reason {
   return (REASONS as readonly string[]).includes(value);
 }
 
-// api/app/runs/mapping.py: P10 treats these three as "busy today".
+// api/app/runs/mapping.py: the UI treats these three as "busy today".
 export const BUSY_TODAY: readonly Reason[] = ["daily_cap_user", "daily_cap_global", "model_busy"];
 
 export type CardTone = "ok" | "warn" | "accent" | "bad" | "neutral";

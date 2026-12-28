@@ -1,4 +1,4 @@
-// Client-side checks for the fake log in / sign up forms. The server re-checks everything at ROADMAP 3.5.
+// Client-side checks for the fake log in / sign up forms. The server re-checks everything.
 export type AuthMode = "login" | "signup";
 
 export type AuthValues = { name: string; email: string; password: string };
@@ -17,7 +17,7 @@ export type AuthErrorKey =
 
 export type AuthErrors = Partial<Record<AuthField, AuthErrorKey>>;
 
-// Limits: email and display name from DATA.md (users); password minimum from the sign-up board.
+// Limits: email and display name from the users table; password minimum from the sign-up board.
 export const limits = { emailMax: 254, nameMax: 60, passwordMin: 10, passwordMax: 128 } as const;
 
 const emailShape = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

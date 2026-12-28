@@ -42,5 +42,5 @@ Theme: Nocturne (light) / Midnight (dark).
 
 ## Notes for Claude Code
 - The files are Claude Design component pages (`<x-dc>` markup, a small `data-dc-script` block, and a `support.js` include). They won't render on their own outside the canvas; read them for structure, text and styles.
-- Pull the design tokens (colors for light and dark, fonts, sizes, spacing, radius) out of these files into `docs/ai/DESIGN.md` before building screens.
+- Pull the design tokens (colors for light and dark, fonts, sizes, spacing, radius) out of these files into `docs/design/DESIGN.md` before building screens.
 - For visual reference images, export PNGs from the canvas (Share → Export) into `docs/design/png/`.

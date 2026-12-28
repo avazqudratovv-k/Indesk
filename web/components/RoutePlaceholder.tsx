@@ -1,7 +1,6 @@
 import styles from "./RoutePlaceholder.module.css";
 
-// Temporary: shows the route name until each screen is built (ROADMAP section 2).
-// Texts move to next-intl in ROADMAP 1.6.
+// Temporary: shows the route name until each screen is built.
 export default function RoutePlaceholder({ route, param }: { route: string; param?: string }) {
   return (
     <main className={styles.main}>

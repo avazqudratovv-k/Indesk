@@ -1,7 +1,7 @@
 import { colorGroups, reportPaperTokens } from "./tokens-data";
 import styles from "./page.module.css";
 
-// Dev-only test page for ROADMAP 1.3. Remove or hide it before deploy.
+// Dev-only test page. Remove or hide it before deploy.
 function Palette({ title, theme }: { title: string; theme: "light" | "dark" | "dk" }) {
   const attrs = theme === "dk" ? { className: `${styles.panel} dk` } : { className: styles.panel, "data-theme": theme };
   return (

@@ -1,7 +1,7 @@
 """Closed vocabularies shared by the database (CHECK constraints) and the API schemas.
 
 One definition per list, so a value can never exist in one layer and not the other.
-Values follow docs/ai/DATA.md. Agent keys in the database: manager, vision, data, retrieval, critic.
+Agent keys in the database: manager, vision, data, retrieval, critic.
 """
 
 from enum import StrEnum
@@ -196,16 +196,16 @@ class AiPurpose(StrEnum):
 
 
 class JobClass(StrEnum):
-    """Which model chain a request uses (DECISIONS #27, #28): light jobs or main reasoning."""
+    """Which model chain a request uses: light jobs or main reasoning."""
 
     LIGHT = "light"
     MAIN = "main"
-    EMBED = "embed"  # embeddings (P14a part 2): one model, retries only, no fallback
+    EMBED = "embed"  # embeddings: one model, retries only, no fallback
 
 
 class EmbedTask(StrEnum):
     """The task type sent with an embedding request: documents and queries are embedded
-    differently (P14a part 2). The values are the API's own words."""
+    differently. The values are the API's own words."""
 
     DOCUMENT = "RETRIEVAL_DOCUMENT"
     QUERY = "RETRIEVAL_QUERY"
@@ -232,7 +232,7 @@ class SandboxErrorCode(StrEnum):
     RUNTIME = "runtime"
     OUTPUT_TOO_LARGE = "output_too_large"
     BAD_INPUT = "bad_input"
-    # PDF parse jobs only (P14a). The sandbox says what is wrong with the file, never more.
+    # PDF parse jobs only. The sandbox says what is wrong with the file, never more.
     ENCRYPTED = "encrypted"
     TOO_MANY_PAGES = "too_many_pages"
     TOO_MUCH_TEXT = "too_much_text"
@@ -288,7 +288,7 @@ class CapDecision(StrEnum):
 
 class RunReason(StrEnum):
     """Why a run ended without an answer. A fixed code, never a message: the browser translates it.
-    The first two come with outcome `rejected`, the rest with `failed` (DATA.md: a cap refuses)."""
+    The first two come with outcome `rejected`, the rest with `failed` (a cap refuses)."""
 
     DAILY_CAP_USER = "daily_cap_user"
     DAILY_CAP_GLOBAL = "daily_cap_global"
@@ -319,19 +319,19 @@ class TraceKey(StrEnum):
     STEP_STARTED = "stepStarted"  # the executor opens an agent that failed before saying anything
     STEP_FAILED = "stepFailed"
     STOPPED = "stopped"  # the closing line of every run that did not end in a normal answer
-    VERIFY = "verify"  # Cat checks the claims (P9); args: claims, verified
-    # Hound (P14a part 2). Keys and args follow the web mock (messages workspace.live.events).
+    VERIFY = "verify"  # Cat checks the claims; args: claims, verified
+    # Hound. Keys and args follow the web mock (messages workspace.live.events).
     SEARCH = "search"  # args: pages, matched (+ mode)
     BEST_PASSAGE = "bestPassage"  # args: page, score, similarity
     SEARCH_FAILED = "searchFailed"  # args: reason, attempt
-    # Hound notes (P14b), said before its closing line.
+    # Hound notes, said before its closing line.
     KEYWORD_ONLY_SIZE = "keywordOnlySize"  # keyword-only because of document size; args: reason
     CHUNKS_SKIPPED = "chunksSkipped"  # chunks too big to embed, found by words; args: count
 
 
 class ReportReason(StrEnum):
     """Why Cat did not verify a claim: a closed code stored in a `critic_note` evidence payload.
-    The browser translates it; no sentence is ever stored (P9)."""
+    The browser translates it; no sentence is ever stored."""
 
     ROWS_MISMATCH = "rows_mismatch"  # the calculation did not use every row of the file
     BAD_REFERENCE = "bad_reference"  # a cell reference that does not exist
@@ -339,7 +339,7 @@ class ReportReason(StrEnum):
     LABEL_MISSING = "label_missing"  # the claim does not name the row it cites
     NUMBER_MISMATCH = "number_mismatch"  # a number in the text is not in the cited cells
     RANKING_UNCHECKED = "ranking_unchecked"  # "most", "least"...: not the extreme of its column
-    # Document claims (P14a part 2): the quote and page the writer gave are checked against the
+    # Document claims: the quote and page the writer gave are checked against the
     # stored text of the PDF.
     QUOTE_NOT_FOUND = "quote_not_found"  # the quote is on no page of the document
     PAGE_MISMATCH = "page_mismatch"  # the quote is in the document, but not on the cited page

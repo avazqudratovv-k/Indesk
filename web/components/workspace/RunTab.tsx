@@ -17,7 +17,7 @@ type Props = {
   onRunningChange: (running: boolean) => void;
 };
 
-// The run tab (ROADMAP 2.6a). Ask runs show the scripted live view; Check and Compare keep a summary card until
+// The run tab. Ask runs show the scripted live view; Check and Compare keep a summary card until
 // their scripts exist. Every run here is a demo: nothing was uploaded or sent.
 export default function RunTab({ run, runKey, scenario, onBack, onRunningChange }: Props) {
   const t = useTranslations("workspace");

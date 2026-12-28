@@ -9,3 +9,7 @@ __pycache__/
 .DS_Store
 *.zip
 *.tsbuildinfo
+
+# local AI tooling and working notes
+.claude/
+docs/ai/

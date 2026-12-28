@@ -1,4 +1,4 @@
-"""The match key and the quote rules (P14a part 2). Pure functions."""
+"""The match key and the quote rules. Pure functions."""
 
 import pytest
 

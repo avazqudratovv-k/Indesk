@@ -21,12 +21,12 @@ import ReportPaper from "./ReportPaper";
 import ViewToggle, { type ReportViewMode } from "./ViewToggle";
 import styles from "./ReportView.module.css";
 
-// What a real report adds to the screen (ROADMAP 4.4): the language its prose is written in (null when unknown) and, when
+// What a real report adds to the screen: the language its prose is written in (null when unknown) and, when
 // that differs from the site language, the language the note names. No `real` prop = the mock example report.
 export type RealInfo = { lang: "en" | "ko" | null; note: "en" | "ko" | null };
 
-// The Report (Ask) screen. A mock report (ROADMAP 2.7) says so in the Example banner. A real report (4.4, GET
-// /api/reports/{id}) has no banner, no chart and no code: v1 computes neither (DECISIONS #225).
+// The Report (Ask) screen. A mock report says so in the Example banner. A real report (GET
+// /api/reports/{id}) has no banner, no chart and no code: v1 computes neither.
 // `example` marks the public example report from GET /api/example: it is real output, so it uses the real views, and it
 // keeps the Example banner so nobody takes it for an analysis of their own files.
 export default function ReportView({ bundle, real, example = false }: { bundle: ReportBundle; real?: RealInfo; example?: boolean }) {

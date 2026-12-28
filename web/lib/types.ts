@@ -1,4 +1,4 @@
-// v1 entities. Field names and values follow docs/ai/DATA.md section 1 exactly (snake_case, as the API will send them).
+// v1 entities. Field names and values follow the API exactly (snake_case, as the API will send them).
 // Timestamps are ISO 8601 strings. Not here on purpose: password_hash and token_hash-style secrets never reach the browser.
 
 export type Plan = "free" | "pro" | "payg" | "custom";
@@ -177,7 +177,7 @@ export type AgentStep = {
   model: string | null;
 };
 
-// critic_note: why the Critic could not verify a flagged claim (added for the Report screen, ROADMAP 2.7).
+// critic_note: why the Critic could not verify a flagged claim (added for the Report screen).
 export type EvidenceType = "table" | "chart" | "code" | "image_boxes" | "passage" | "diff" | "critic_note";
 
 export type Evidence = {
@@ -191,13 +191,13 @@ export type Evidence = {
   payload: Record<string, unknown>;
 };
 
-// summary_json is free-form jsonb in DATA.md; only `answer` is documented there.
-// The other keys are PLACEHOLDER shapes invented for the Check and Compare screens (ROADMAP 2.10, 2.11). Revisit with the API (3.13, 3.14).
+// summary_json is free-form jsonb; only `answer` is fixed.
+// The other keys are PLACEHOLDER shapes invented for the Check and Compare screens. Revisit with the API.
 export type ReportRowStatus = "verified" | "flagged";
 
 export type ReportSummary = {
   answer: string;
-  // Ask (ROADMAP 2.7). Values and statuses come from code; the prose (answer, in_short, meaning, next_steps) from the model.
+  // Ask. Values and statuses come from code; the prose (answer, in_short, meaning, next_steps) from the model.
   top_rows?: { label: string; value: string; status: ReportRowStatus }[];
   in_short?: { status: ReportRowStatus; text: string }[];
   meaning?: string;
@@ -210,7 +210,7 @@ export type ReportSummary = {
 
 export type ReportMode = "ask" | "check" | "compare";
 
-// Prose of a report in another site language (additive, ROADMAP 2.7b). Numbers, units and station names are the same as in
+// Prose of a report in another site language (additive). Numbers, units and station names are the same as in
 // the original; top_rows and in_short items pair with the original by position, their value and status stay as they are.
 export type ReportTranslation = {
   title: string;

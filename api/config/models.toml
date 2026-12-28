@@ -1,19 +1,19 @@
-# Gemini models the gateway tries, in order, for each job class (ROADMAP 3.8, DECISIONS #27 and #28).
+# Gemini models the gateway tries, in order, for each job class.
 # It moves to the next entry on 429, 5xx or timeout.
 #   light: route, plan, pick-and-quote, claim extraction.
 #   main:  Beaver code, Chameleon vision, Cat verdicts.
 #
-# Verified live (P8b): all six names are listed for the key, and four real runs worked. To re-check:
+# Verified live: all six names are listed for the key, and four real runs worked. To re-check:
 #   docker compose run --rm api python scripts/list_models.py
-# Every chain entry has now been called live (P9): gemini-3.8-flash, thinking_budget 0 and
+# Every chain entry has now been called live: gemini-3.8-flash, thinking_budget 0 and
 # gemini-3.6-flash, thinking_budget 1024 both returned HTTP 200. NOT yet called: nothing in the chains.
 #
 # Per entry, all changeable here without code:
 #   timeout_seconds, max_output_tokens, thinking_budget OR thinking_level (not both).
-# Verified live (P8b): gemini-3.5-flash-lite answers HTTP 400 to thinkingBudget 0 and works with
+# Verified live: gemini-3.5-flash-lite answers HTTP 400 to thinkingBudget 0 and works with
 # thinkingLevel "minimal"; gemini-3.1-flash-lite accepts budget 0; gemini-3.8-flash accepts budget
 # 1024 and does not support "minimal". The thinkingLevel request shape was confirmed by live 200
-# responses. Also live in P9: budget 0 on gemini-3.8-flash and budget 1024 on gemini-3.6-flash.
+# responses. Also live: budget 0 on gemini-3.8-flash and budget 1024 on gemini-3.6-flash.
 # Not verified: whether thinking tokens count against max_output_tokens on 3.x.
 # thinking_budget may be left out: then no thinking field is sent and the model uses its default.
 # 0 is sent as 0.
@@ -61,9 +61,9 @@ timeout_seconds = 12
 max_output_tokens = 8192
 thinking_level = "minimal"
 
-# Embeddings (P14a part 2): ONE model, retries on the SAME model only, never another model. Vectors from
+# Embeddings: ONE model, retries on the SAME model only, never another model. Vectors from
 # two different models cannot be compared, so a fallback model would break search on stored vectors.
-# NOT VERIFIED live: the owner checks this id with `python scripts/list_models.py --embed` in P14b.
+# NOT VERIFIED live: check this id with `python scripts/list_models.py --embed`.
 #   dimensions: asked from the model as outputDimensionality; must equal the vector(768) column.
 #   attempts:   tries on the same model for one batch (1 to 3), inside the total budget above.
 #   batch_size: texts per request. Kept small so the answer stays under the 2 MB body limit.

@@ -9,7 +9,7 @@ import ReportMessage from "./ReportMessage";
 import ReportNotFound from "./ReportNotFound";
 import ReportView from "./ReportView";
 
-// A real report (ROADMAP 4.4): GET /api/reports/{id} through the same-origin /api proxy, in the browser, so the session
+// A real report: GET /api/reports/{id} through the same-origin /api proxy, in the browser, so the session
 // cookie and its refresh work as on every other screen. The language of the prose is `report.lang` of that same answer.
 export default function RealReport({ id }: { id: string }) {
   const locale = useLocale();

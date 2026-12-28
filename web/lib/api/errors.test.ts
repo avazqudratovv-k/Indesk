@@ -43,7 +43,7 @@ describe("errorFromResponse", () => {
   });
 });
 
-describe("P10 codes", () => {
+describe("quota codes", () => {
   it.each([
     [422, "TOO_MANY_FILES"],
     [409, "UPLOAD_IN_USE"],

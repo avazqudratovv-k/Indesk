@@ -1,4 +1,4 @@
-"""PDF parse jobs against the RUNNING parser service (P14a). Not part of the default `pytest`. The
+"""PDF parse jobs against the RUNNING parser service. Not part of the default `pytest`. The
 parser is its own container on parse_net, which only the api shares, so run these from the api:
 
     docker compose up -d --build parser

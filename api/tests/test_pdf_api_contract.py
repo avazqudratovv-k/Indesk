@@ -1,4 +1,4 @@
-"""The PDF run through the HTTP API (P14b): upload, run, GET /runs, the stream and GET /reports,
+"""The PDF run through the HTTP API: upload, run, GET /runs, the stream and GET /reports,
 with the fake parser and the fake model client. What the web will read for a PDF: the upload
 fields, the quote and page on a claim, the passage evidence, a summary without `top_rows`,
 ownership, and the delete of the text and the vectors with the upload."""

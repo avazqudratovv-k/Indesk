@@ -1,4 +1,4 @@
-# Production stack (ROADMAP 5.6). STANDALONE: it does not extend compose.yaml, so no dev default password,
+# Production stack. STANDALONE: it does not extend compose.yaml, so no dev default password,
 # no dev port and no compose.override.yaml can leak in. Always name this file:
 #   docker compose -f compose.prod.yaml <command>
 # (the VPS .env also sets COMPOSE_FILE=compose.prod.yaml, so a bare `docker compose` cannot load the dev files).
@@ -47,7 +47,7 @@ services:
     networks:
       - edge
       - backend
-      - parse_net # reaches the parser service only (P14a)
+      - parse_net # reaches the parser service only
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -168,7 +168,7 @@ services:
       retries: 5
       start_period: 5s
 
-  # Reads uploaded PDFs for the api (P14a). The SAME image as the sandbox with a parse-only entrypoint: it
+  # Reads uploaded PDFs for the api. The SAME image as the sandbox with a parse-only entrypoint: it
   # serves only /parse-pdf and /health (no /run), and no model-written code ever reaches it. Same hardening as
   # the sandbox, on its own internal network shared with the api only (parse_net), so the sandbox that runs
   # model code has no route to the api and the parser has no route to db, redis, the sandbox or the internet.

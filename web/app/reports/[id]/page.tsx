@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${bundle?.report.title ?? t("title")} · Indesk` };
 }
 
-// "example" is the public example (GET /api/example, no login). A UUID is a real report (ROADMAP 4.4): the browser loads
+// "example" is the public example (GET /api/example, no login). A UUID is a real report: the browser loads
 // it from the API with the person's session. Any other id is looked up among the mock reports (dev only data: a production build answers 404).
 // Check and Compare reports (2.10, 2.11) are not built: they show the not-found view.
 export default async function Page({ params }: Props) {

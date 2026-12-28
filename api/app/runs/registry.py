@@ -1,4 +1,4 @@
-"""Which Flow runs a given mode. Ask has the real flow (Owl, Beaver; P8a). Check and Compare have
+"""Which Flow runs a given mode. Ask has the real flow (Owl, Beaver). Check and Compare have
 no agents yet: their runs end at once with `model_unavailable`. The dev stub (development only)
 wins."""
 

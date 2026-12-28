@@ -1,5 +1,5 @@
-// Browser-side checks for the Workspace upload area (ROADMAP 2.5). Files never leave the browser in this step;
-// the server repeats every one of these checks later (ROADMAP section 3).
+// Browser-side checks for the Workspace upload area. Files never leave the browser in this step;
+// the server repeats every one of these checks later.
 
 import { MAX_FILE_BYTES, MAX_FILE_NAME_CHARS } from "@/lib/limits";
 
@@ -8,11 +8,11 @@ export type SlotId = "files" | "document" | "sources" | "fileA" | "fileB";
 export type FileKind = "csv" | "pdf" | "image";
 
 // Product limits (file size, question length, file name length) live in lib/limits.ts.
-// Counter appears from here. Owner decision for this task, not in SPEC.
+// Counter appears from here.
 export const QUESTION_COUNTER_FROM = 800;
 
-// Files per slot. Ask takes exactly one CSV (DECISIONS: the server answers TOO_MANY_FILES for more; api limits.toml
-// files_per_slot). The Check and Compare counts are the owner's answers for task 2.5 (1 document + 4 sources, exactly 2).
+// Files per slot. Ask takes exactly one CSV (the server answers TOO_MANY_FILES for more; api limits.toml
+// files_per_slot). The Check and Compare counts are fixed (1 document + 4 sources, exactly 2).
 export const SLOT_MAX: Record<SlotId, number> = { files: 1, document: 1, sources: 4, fileA: 1, fileB: 1 };
 
 export const MODE_SLOTS: Record<WorkspaceMode, SlotId[]> = {
@@ -21,7 +21,7 @@ export const MODE_SLOTS: Record<WorkspaceMode, SlotId[]> = {
   compare: ["fileA", "fileB"],
 };
 
-// Types from DATA.md `uploads.mime` (CSV, PDF, JPG, PNG). TXT is left out on purpose: it only exists as pasted text.
+// Types from `uploads.mime` (CSV, PDF, JPG, PNG). TXT is left out on purpose: it only exists as pasted text.
 const EXTENSION_KIND: Record<string, FileKind> = { csv: "csv", pdf: "pdf", jpg: "image", jpeg: "image", png: "image" };
 
 // Browsers disagree about CSV (Windows reports Excel's type, some report nothing), so those are allowed too.

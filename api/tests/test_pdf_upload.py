@@ -1,4 +1,4 @@
-"""PDF uploads (P14a). The sandbox is replaced by a fake parser: these tests check what the API does
+"""PDF uploads. The sandbox is replaced by a fake parser: these tests check what the API does
 with its answer (codes, rows, files). The real parser is tested in test_sandbox_parse.py
 (-m sandbox)."""
 

@@ -19,8 +19,8 @@ import styles from "./WorkspaceView.module.css";
 type Tab = "ask" | "run";
 const tabs: Tab[] = ["ask", "run"];
 
-// The Workspace screen (ROADMAP 2.5, 2.6a): tabs, heading, usage pill, the Ask tab and the scripted run tab.
-// Ask runs are real (ROADMAP 4.3): files are uploaded and the run is followed over the event stream.
+// The Workspace screen: tabs, heading, usage pill, the Ask tab and the scripted run tab.
+// Ask runs are real: files are uploaded and the run is followed over the event stream.
 // `mockOutcome` (dev only, set by the page) switches the tab back to the scripted demo run to look at a failed or partial case.
 export default function WorkspaceView({ offers, mockOutcome }: { offers: PlanOffer[]; mockOutcome?: RunScenario }) {
   const t = useTranslations("workspace");

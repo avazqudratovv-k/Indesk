@@ -1,7 +1,7 @@
 """List the model names the GEMINI_API_KEY can use for text generation (names only).
 
     docker compose run --rm api python scripts/list_models.py
-    docker compose run --rm api python scripts/list_models.py --embed   # embedding models (P14b)
+    docker compose run --rm api python scripts/list_models.py --embed   # embedding models
 
 This is the ONLY code that may be run by hand against the real API. It prints names, never the key,
 a URL or a response body. On a failure it prints only the HTTP status or the exception class.

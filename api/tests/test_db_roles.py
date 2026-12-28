@@ -1,4 +1,4 @@
-"""SECURITY.md "superuser database role" (DECISIONS #118): the app role can read and write rows and
+"""SECURITY.md "superuser database role": the app role can read and write rows and
 nothing else. The test makes the roles when the cluster has none (CI), migrates as the migrator and
 then works as the app role. Both sessions are opened with `options=-c role=...`, so no password is
 needed and the dev roles are left exactly as they are."""
@@ -146,7 +146,7 @@ def test_migration_0004_downgrades_and_upgrades_again(
         assert conn.execute(text("SELECT count(*) FROM users")).scalar() is not None
 
 
-# ---- migration 0005: PDF text and vectors (P14a) ----
+# ---- migration 0005: PDF text and vectors ----
 
 
 def test_the_app_role_can_use_the_pdf_tables_and_the_vector_type(app_engine: Engine) -> None:

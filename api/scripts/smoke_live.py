@@ -4,11 +4,11 @@ database. Run it inside the compose network (the API is reached as http://api:80
     docker compose run --rm api python scripts/smoke_live.py tests/fixtures/seoul_live.csv \
         --question "Which station has the most boardings?"
 
-PDF mode (P14a part 2): give a .pdf file and the same command. The file goes up as application/pdf,
+PDF mode: give a .pdf file and the same command. The file goes up as application/pdf,
 the run goes through Owl (code), Hound (embeddings + search) and the writer, and the output adds
 Hound's search payload (mode, pages, scores; no passage text), the embedding rows of ai_calls with
-the estimated cost, and the report's claims with doc_quote / doc_location / doc_value. The owner runs
-it live in P14b; nothing here has run against real Gemini.
+the estimated cost, and the report's claims with doc_quote / doc_location / doc_value. It calls the
+real Gemini API, so run it by hand only.
 
 --reset-quota (dev helper): before the run, deletes the smoke account's own `run` usage_events, its
 own usage_daily counters and its own rl:login / rl:signup / rl:run Redis keys (its IP and email
@@ -318,7 +318,7 @@ def main() -> None:
         f"tokens_in={view.get('tokens_in')} tokens_out={view.get('tokens_out')}"
     )
     inspect(run_id)
-    if view.get("report_id"):  # P9: the saved report, as the owner's browser would get it
+    if view.get("report_id"):  # the saved report, as the owner's browser would get it
         status, report = api.call("GET", f"/reports/{view['report_id']}")
         dump(f"report (GET /reports/{{id}}, HTTP {status})", report)
     else:

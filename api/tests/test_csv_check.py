@@ -18,13 +18,13 @@ def refused(call: object, *args: object) -> AppError:
 
 
 def test_limits_come_from_the_config_file_with_the_documented_numbers() -> None:
-    assert LIMITS.max_file_bytes == 5 * 1024 * 1024  # DECISIONS #79
+    assert LIMITS.max_file_bytes == 5 * 1024 * 1024
     assert LIMITS.max_rows == 20000  # limits.toml, Free (raised from 5,000)
-    assert LIMITS.max_filename_chars == 255  # DATA.md uploads.filename
-    assert LIMITS.upload_ttl_hours == 24  # DATA.md uploads.expires_at
-    assert LIMITS.sweep_interval_seconds == 3600  # ROADMAP 3.16
-    assert LIMITS.max_columns == 200  # owner decision for P5
-    assert LIMITS.uploads_per_hour == 30  # owner decision for P5
+    assert LIMITS.max_filename_chars == 255
+    assert LIMITS.upload_ttl_hours == 24
+    assert LIMITS.sweep_interval_seconds == 3600
+    assert LIMITS.max_columns == 200
+    assert LIMITS.uploads_per_hour == 30
     assert LIMITS.files_per_slot == {
         "files": 1,
         "document": 1,

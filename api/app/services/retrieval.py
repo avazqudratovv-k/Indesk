@@ -1,4 +1,4 @@
-"""Search the text of the PDF a run is about (P14a part 2).
+"""Search the text of the PDF a run is about.
 
 Hybrid search: the nearest chunks by meaning (pgvector cosine distance, exact scan: a 30-page PDF
 has a few hundred chunks, so no ANN index) and the best chunks by words (Postgres full text),

@@ -15,7 +15,7 @@ from app.core.enums import AgentKey, FileRole, RunMode
 from app.db.models import AgentStep, Claim, Evidence, Report, RunFile, Upload, User
 from app.runs.cat_schemas import ReportDraft
 
-# Report retention in days by plan (DATA.md reports.expires_at). Custom plans choose 90, 180 or 365;
+# Report retention in days by plan. Custom plans choose 90, 180 or 365;
 # until checkout exists the shortest, 90, is used.
 RETENTION_DAYS: Final[dict[str, int]] = {"free": 30, "pro": 90, "payg": 60, "custom": 90}
 DEFAULT_RETENTION_DAYS: Final = 30

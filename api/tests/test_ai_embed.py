@@ -1,4 +1,4 @@
-"""The embedding path (P14a part 2): the REST client's request and parsing, the config, and the
+"""The embedding path: the REST client's request and parsing, the config, and the
 gateway's rules (one model, retries only, call caps, ai_calls rows, cost). No network."""
 
 import json

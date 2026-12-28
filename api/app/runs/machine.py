@@ -36,7 +36,7 @@ AGENT_TRANSITIONS: Final[Mapping[StepState | None, frozenset[StepState]]] = {
 
 MAX_ATTEMPTS: Final = 2  # one retry per agent step
 
-# Outcomes that need a reason code, and the ones that count as a used run (DATA.md runs.counted).
+# Outcomes that need a reason code, and the ones that count as a used run.
 _NEEDS_REASON: Final = frozenset({RunOutcome.FAILED, RunOutcome.REJECTED})
 _COUNTED: Final = frozenset({RunOutcome.ANSWERED, RunOutcome.PARTIAL})
 _REJECTED_REASONS: Final = frozenset({RunReason.DAILY_CAP_USER, RunReason.DAILY_CAP_GLOBAL})

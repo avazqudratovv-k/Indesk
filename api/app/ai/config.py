@@ -1,5 +1,5 @@
 """The model chains from config/models.toml, one per job class. Model names live there, not in
-code (Decision #30)."""
+code."""
 
 import tomllib
 from pathlib import Path
@@ -56,7 +56,7 @@ class ModelChain(BaseModel):
 
 
 class EmbedSpec(BaseModel):
-    """The one embedding model. No chain of models: only retries on this one (P14a part 2)."""
+    """The one embedding model. No chain of models: only retries on this one."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 

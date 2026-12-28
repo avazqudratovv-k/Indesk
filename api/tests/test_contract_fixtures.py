@@ -1,4 +1,4 @@
-"""The report contract built in ROADMAP 2.7 is the contract: the Pydantic schemas must parse
+"""The web report contract is the contract: the Pydantic schemas must parse
 the web mock records and give them back unchanged. Fixtures are copies of web/mocks (see
 tests/fixtures/README.md)."""
 

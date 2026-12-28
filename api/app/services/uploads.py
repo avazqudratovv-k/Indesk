@@ -358,7 +358,7 @@ class SweepResult:
 
 def sweep_expired_uploads(db: Session, storage: Storage, now: datetime) -> SweepResult:
     """Delete the stored file of every upload past expires_at. The row stays (name, type, size) with
-    status deleted, as DATA.md says. Safe to run twice and from two processes at once."""
+    status deleted. Safe to run twice and from two processes at once."""
     running = exists().where(
         RunFile.upload_id == Upload.id, RunFile.run_id == Run.id, Run.status != RunStatus.FINISHED
     )

@@ -3,7 +3,7 @@ import { TOOL_CALL_LIMIT } from "@/lib/run/mock-run";
 import styles from "./GuardrailsPanel.module.css";
 
 // Board "Guardrails in this run". Limits come from AGENTS.md: step cap 12, a spending cap per run, sandbox without
-// network, originals deleted after 24 h. The amounts are internal and not shown (DECISIONS #74).
+// network, originals deleted after 24 h. The amounts are internal and not shown.
 export default function GuardrailsPanel() {
   const t = useTranslations("workspace");
   const rows = [

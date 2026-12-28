@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import Gallery from "./Gallery";
 import styles from "./page.module.css";
 
-// Dev-only gallery for ROADMAP 1.4. Hidden in production by app/dev/layout.tsx.
+// Dev-only gallery. Hidden in production by app/dev/layout.tsx.
 export default function ComponentsPage() {
   const d = useTranslations("dev.components");
   return (

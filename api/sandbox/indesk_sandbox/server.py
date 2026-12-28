@@ -1,6 +1,6 @@
 """The sandbox HTTP server. Stdlib only. This process serves POST /run (and GET /health). PDF
 parsing is a different process with the same code: parser_server.py serves ONLY POST /parse-pdf,
-in its own container on its own network (P14a fix). Neither process has the other's route.
+in its own container on its own network. Neither process has the other's route.
 
 Request:  JSON {"job_id": str, "code": str, "csv_b64": str, "check_ast": bool (optional)}
           /parse-pdf: JSON {"job_id": str, "pdf_b64": str, "max_pages": int, "max_chars": int}

@@ -1,5 +1,5 @@
-"""The real Ask flow: Owl plans (P8a), Beaver computes (P8a), Cat writes and checks the claims and
-the report is saved with the run's end (P9). Replaces UnconfiguredFlow for Ask in
+"""The real Ask flow: Owl plans, Beaver computes, Cat writes and checks the claims and
+the report is saved with the run's end. Replaces UnconfiguredFlow for Ask in
 app.runs.registry; the dev stub still wins in development only.
 
 An Ask with more than one file is refused here, before any agent runs: no file read, no model

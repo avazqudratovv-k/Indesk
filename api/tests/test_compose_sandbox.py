@@ -61,7 +61,7 @@ def test_sandbox_is_on_the_internal_network_only(
         for name, service in compose["services"].items()
         if "sandbox_net" in (service.get("networks") or [])
     ]
-    assert sorted(sharing) == ["sandbox", "worker"]  # the api is NOT here (P14a fix)
+    assert sorted(sharing) == ["sandbox", "worker"]  # the api is NOT here
     assert "default" in compose["services"]["worker"]["networks"]  # keeps db and redis
 
 

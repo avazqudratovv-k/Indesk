@@ -10,7 +10,6 @@ SPEC = {"timeout_seconds": 10, "max_output_tokens": 100, "thinking_budget": 0}
 def test_models_toml_has_the_two_chains_in_order() -> None:
     chains = load_model_chains()
     assert chains.light.total_budget_seconds == chains.main.total_budget_seconds == 35
-    # DECISIONS #27 (light) and #28 (main).
     assert [m.name for m in chains.light.chain] == [
         "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash",
     ]  # fmt: skip

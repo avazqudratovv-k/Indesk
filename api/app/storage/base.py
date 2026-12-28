@@ -1,5 +1,5 @@
 """Where uploaded files live. Callers hold only an opaque key; the backend decides the layout.
-Local disk now, S3 or R2 later (DECISIONS #20)."""
+Local disk now, S3 or R2 later."""
 
 from typing import Protocol
 

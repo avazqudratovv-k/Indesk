@@ -1,8 +1,8 @@
 """Numbers in text, and the rule for when a number written in a sentence matches a computed value.
 
 `digits` and `same_numbers` are a port of web/scripts/check-report-numbers.mjs (the digit sequences
-of two texts must be the same multiset). P9 does not translate yet; they are kept and tested so the
-translation step (DECISIONS #98) can reuse them. The live check is `matches_any`.
+of two texts must be the same multiset). Nothing is translated yet; they are kept and tested so the
+translation step can reuse them. The live check is `matches_any`.
 
 A written number matches a computed value when it is that value rounded to the decimals the text
 shows: "2,450,051", "2.45 million" and "245만" all match 2450051. The scale words are closed lists

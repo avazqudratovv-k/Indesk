@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 const statusTone: Record<ClaimStatus, ChipTone> = { verified: "ok", flagged: "warn", unverified: "warn", mismatch: "bad" };
 
-// Dev-only page for ROADMAP 1.7. Hidden in production by app/dev/layout.tsx.
+// Dev-only page. Hidden in production by app/dev/layout.tsx.
 export default async function MockPage() {
   const t = await getTranslations("dev.mock");
   const report = getMockReport("rep_01");

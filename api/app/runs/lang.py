@@ -1,5 +1,5 @@
 """Language of a question: Korean when Hangul is at least 30% of its letters, otherwise English.
-Decided on the server; the client never sends it (DECISIONS #98: a report follows its question)."""
+Decided on the server; the client never sends it (a report follows its question)."""
 
 from app.core.enums import Lang
 

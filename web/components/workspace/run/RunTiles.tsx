@@ -49,7 +49,7 @@ export function runSeconds(real: RealTime, now: number): number | null {
 type Props = { toolCalls: number; tokens: number; agentsDone: number; agentCount: number; finished: boolean; real?: RealTime };
 
 // Board summary tiles, in step with the events. Time is the real elapsed clock; Tokens and Tool calls are scripted
-// ("Example"); Agents done replaces the board's Cost tile (no cost is shown to users, DECISIONS #74).
+// ("Example"); Agents done replaces the board's Cost tile (no cost is shown to users).
 export default function RunTiles({ toolCalls, tokens, agentsDone, agentCount, finished, real }: Props) {
   const t = useTranslations("workspace");
   const playback = useElapsed(finished, real !== undefined);

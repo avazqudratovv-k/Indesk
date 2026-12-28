@@ -1,4 +1,4 @@
-"""The quantity-word detector (P14b): a size said in words ("about a million") that number_tokens,
+"""The quantity-word detector: a size said in words ("about a million") that number_tokens,
 which reads digits only, never saw. Closed lists, no model."""
 
 import pytest

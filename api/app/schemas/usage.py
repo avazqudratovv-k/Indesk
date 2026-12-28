@@ -3,7 +3,7 @@ from app.schemas.common import ApiModel
 
 
 class Usage(ApiModel):
-    """GET /api/usage. Counts and the plan name only: no model name, no tokens, no cost (#74).
+    """GET /api/usage. Counts and the plan name only: no model name, no tokens, no cost.
     The free-run counts are null when the plan has no free-run limit."""
 
     plan: Plan

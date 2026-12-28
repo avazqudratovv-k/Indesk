@@ -1,4 +1,4 @@
-"""No orphan text or vectors (P14): the page texts and chunks go with the upload's file, whichever
+"""No orphan text or vectors: the page texts and chunks go with the upload's file, whichever
 way the upload ends (the 24 h sweep, the owner's delete), and also if one was missed. The upload
 ROW stays after deletion (so the foreign key cascade never fires); these tests prove the explicit
 deletes."""

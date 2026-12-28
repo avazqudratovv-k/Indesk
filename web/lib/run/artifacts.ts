@@ -1,4 +1,4 @@
-// What each agent produced in the scripted demo run (ROADMAP 2.6b). Pure functions over mocks/run-artifacts.json.
+// What each agent produced in the scripted demo run. Pure functions over mocks/run-artifacts.json.
 // Items are revealed by the KEY of a run-script event (`after`), never by step count, so the artifacts stay in step
 // with the events even if the script is reordered. Nothing here reads the user's files or is measured.
 import { getMockRunArtifacts, getMockRunDetail } from "@/mocks";

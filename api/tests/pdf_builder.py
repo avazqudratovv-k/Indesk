@@ -1,4 +1,4 @@
-"""A tiny PDF writer for tests: no dependency, standard library only. It makes just what the P14
+"""A tiny PDF writer for tests: no dependency, standard library only. It makes just what the PDF
 tests
 need: text pages (Helvetica, or a Korean Type0 font that has a ToUnicode map and no font file), a
 page with only an image (a "scan"), an encrypted file (a stub /Encrypt entry; the parser refuses

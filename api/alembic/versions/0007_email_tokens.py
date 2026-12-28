@@ -4,7 +4,7 @@ Revision ID: 0007
 Revises: 0006
 Create Date: 2026-11-02 09:00:00.000000
 
-Password reset and sign-up verification (owner decisions 2026-11-02). Every account that exists when
+Password reset and sign-up verification. Every account that exists when
 this runs counts as verified: email_verified_at is set to the migration time and nothing else of
 those rows changes. users.lang already exists since 0001, so it is not touched here.
 

@@ -171,7 +171,7 @@ Each must answer as it did before step 8.
 ## 10. HTTPS
 
 ```
-certbot --nginx -d indesk.76-13-198-17.sslip.io
+certbot --nginx -d indesk.<server-ip-dashed>.sslip.io
 ```
 
 ## 11. Check Ticketzy was not changed
@@ -203,10 +203,10 @@ curl -sI https://ticketzy.uz
 ## 12. Smoke checks
 
 ```
-curl -s https://indesk.76-13-198-17.sslip.io/api/health
+curl -s https://indesk.<server-ip-dashed>.sslip.io/api/health
 ```
 
-Then in a browser at https://indesk.76-13-198-17.sslip.io:
+Then in a browser at https://indesk.<server-ip-dashed>.sslip.io:
 1. Sign up with a new account.
 2. Check the cookies in the browser tools: both `indesk_access` and `indesk_refresh` are `Secure` and `HttpOnly`.
 3. Upload the Seoul demo CSV.
@@ -667,13 +667,13 @@ Run after "Update to P14a" step E. Eight steps. Use a **test account**. Step 6 a
 1. Health and ready.
 
 ```
-curl -s https://indesk.76-13-198-17.sslip.io/api/health
+curl -s https://indesk.<server-ip-dashed>.sslip.io/api/health
 ```
 
 Expected: `{"status":"ok"}`
 
 ```
-curl -s https://indesk.76-13-198-17.sslip.io/api/ready
+curl -s https://indesk.<server-ip-dashed>.sslip.io/api/ready
 ```
 
 Expected: `{"status":"ready"}`
@@ -694,7 +694,7 @@ docker compose -f compose.prod.yaml exec -T db psql -U indesk -d indesk -c "sele
 
 Expected: `0006`
 
-4. Log in in the browser at https://indesk.76-13-198-17.sslip.io with the test account (sign it up first if it does not exist). In the browser tools check that `indesk_access` and `indesk_refresh` are both `Secure` and `HttpOnly`.
+4. Log in in the browser at https://indesk.<server-ip-dashed>.sslip.io with the test account (sign it up first if it does not exist). In the browser tools check that `indesk_access` and `indesk_refresh` are both `Secure` and `HttpOnly`.
 
 5. Open `/reports/example` (the cached example report). Expected: the report shows, with no model call.
 
@@ -763,7 +763,7 @@ Expected: containers recreated, `parser` removed.
 6. Check it answers.
 
 ```
-curl -s https://indesk.76-13-198-17.sslip.io/api/health
+curl -s https://indesk.<server-ip-dashed>.sslip.io/api/health
 ```
 
 Expected: `{"status":"ok"}`
@@ -854,7 +854,7 @@ nano /etc/nginx/conf.d/indesk.conf
 
 There are two `server` blocks (port 443 and the port 80 redirect). In BOTH, change the line so it lists both names, keeping everything else as it is:
 
-`server_name indesk.76-13-198-17.sslip.io indesk.uz;`
+`server_name indesk.<server-ip-dashed>.sslip.io indesk.uz;`
 
 4. Test and reload.
 
@@ -871,12 +871,12 @@ systemctl reload nginx
 5. Get one certificate that covers both names. Name both hosts, and keep `--expand`:
 
 ```
-certbot --nginx -d indesk.76-13-198-17.sslip.io -d indesk.uz --expand
+certbot --nginx -d indesk.<server-ip-dashed>.sslip.io -d indesk.uz --expand
 ```
 
 Expected: `Successfully deployed certificate`.
 
-6. Allow both origins in `.env` while people still use the old address: `ALLOWED_ORIGINS=https://indesk.76-13-198-17.sslip.io,https://indesk.uz`
+6. Allow both origins in `.env` while people still use the old address: `ALLOWED_ORIGINS=https://indesk.<server-ip-dashed>.sslip.io,https://indesk.uz`
 
 ```
 nano .env
@@ -903,13 +903,13 @@ curl -sI https://ticketzy.uz
 
 ### Cookies and sessions
 
-The login cookies are host-only: they belong to the exact host that set them. A person who logged in on `indesk.76-13-198-17.sslip.io` stays logged in there and is **not** logged in on `indesk.uz`, and the other way round. Nobody is logged out by the switch. Each host has its own session, which still ends 6 hours after its login.
+The login cookies are host-only: they belong to the exact host that set them. A person who logged in on `indesk.<server-ip-dashed>.sslip.io` stays logged in there and is **not** logged in on `indesk.uz`, and the other way round. Nobody is logged out by the switch. Each host has its own session, which still ends 6 hours after its login.
 
 ### Rollback of the domain switch
 
 If `indesk.uz` misbehaves, the old host is untouched and keeps working, so you can stop and go back without a rush.
 
-1. Put `.env` back to the old origin only: `ALLOWED_ORIGINS=https://indesk.76-13-198-17.sslip.io`
+1. Put `.env` back to the old origin only: `ALLOWED_ORIGINS=https://indesk.<server-ip-dashed>.sslip.io`
 
 ```
 nano .env

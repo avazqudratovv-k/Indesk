@@ -223,7 +223,7 @@ def test_upload_must_be_a_ready_csv(
 
 
 def test_a_ready_pdf_is_accepted_for_a_run(alice: TestClient, db_connection: Connection) -> None:
-    """P14a part 2 lifted the PDF refusal; any other type is still UNSUPPORTED_TYPE."""
+    """PDF is accepted; any other type is still UNSUPPORTED_TYPE."""
     upload = new_upload(alice)
     edit_upload(db_connection, upload, mime="application/pdf")
     response = alice.post(URL, json=body(upload))

@@ -2,7 +2,7 @@
 old email tokens.
 `python -m app.jobs.purge` runs it once by hand; the scheduler (app/jobs/scheduler.py) runs it
 daily.
-It uses DATABASE_URL, which is the app role in compose (DECISIONS #118)."""
+It uses DATABASE_URL, which is the app role in compose."""
 
 import logging
 

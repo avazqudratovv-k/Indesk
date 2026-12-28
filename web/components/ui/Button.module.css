@@ -59,7 +59,7 @@
   font-size: 16.5px;
 }
 
-/* The design's 38 px small button grows to 44 px on mobile (DECISIONS #53). */
+/* The design's 38 px small button grows to 44 px on mobile. */
 .sm {
   min-height: 44px;
   padding: 0 15px;

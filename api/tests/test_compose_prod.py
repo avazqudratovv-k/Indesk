@@ -1,4 +1,4 @@
-"""compose.prod.yaml is a standalone file (ROADMAP 5.6). A test reads it, so an edit that lets a dev
+"""compose.prod.yaml is a standalone file. A test reads it, so an edit that lets a dev
 default, a dev port or a weaker sandbox into production fails here."""
 
 from pathlib import Path
@@ -98,7 +98,7 @@ def test_sandbox_hardening_is_kept(prod: dict[str, Any]) -> None:
     assert sandbox["networks"] == ["sandbox_net"]
     assert prod["networks"]["sandbox_net"] == {"internal": True}
     sharing = [n for n, s in prod["services"].items() if "sandbox_net" in (s.get("networks") or [])]
-    assert sorted(sharing) == ["sandbox", "worker"]  # the api is NOT here (P14a fix)
+    assert sorted(sharing) == ["sandbox", "worker"]  # the api is NOT here
 
 
 def test_db_and_redis_cannot_reach_the_internet(prod: dict[str, Any]) -> None:

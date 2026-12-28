@@ -1,5 +1,5 @@
-"""Chunk size against the embedding model's input cap, and the visible keyword-only fallback
-(P14b). Fake client only; the 8,192-token cap is Google's model page, not measured here."""
+"""Chunk size against the embedding model's input cap, and the visible keyword-only fallback.
+Fake client only; the 8,192-token cap is Google's model page, not measured here."""
 
 import pytest
 from pydantic import ValidationError

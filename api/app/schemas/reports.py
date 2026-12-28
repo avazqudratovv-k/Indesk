@@ -1,4 +1,4 @@
-"""Report, Claim and Evidence exactly as the web mock contract (web/lib/types.ts, ROADMAP 2.7).
+"""Report, Claim and Evidence exactly as the web mock contract (web/lib/types.ts).
 
 Optional keys stay absent when unset, so serialize with exclude_unset=True to get the stored
 shape back.
@@ -24,7 +24,7 @@ from app.core.enums import (
 )
 from app.schemas.common import ApiModel, Id
 
-# ---- summary_json (shape per mode, DATA.md "summary_json shapes") ----
+# ---- summary_json (shape per mode) ----
 
 
 class TopRow(ApiModel):
@@ -149,7 +149,7 @@ class EvidencePayload(ApiModel):
     rows_used: int | None = None
     table: EvidenceTable | None = None
     chart: EvidenceChart | None = None  # rides on the payload of the D1 table evidence
-    # Closed codes (P9), translated in the browser; never a sentence.
+    # Closed codes, translated in the browser; never a sentence.
     reason: ReportReason | None = None  # on a critic_note: why a claim is not verified
     method: EvidenceMethod | None = None  # on a table: how its numbers were computed
     ko: EvidencePayloadTranslation | None = None

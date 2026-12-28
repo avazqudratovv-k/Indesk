@@ -1,5 +1,5 @@
 {
-  "_note": "SCRIPTED DEMO RUN for the Workspace run tab (ROADMAP 2.6a). Nothing here is measured or computed from the user's files: it is the board's example sequence (14 events, 800 ms apart) with all five agents working. `tok` is a scripted token count shown as 'Example'. The Seoul station names, figures, row counts and file names in messages (workspace.live.events) are INVENTED PLACEHOLDERS. Event text lives in messages/*.json under workspace.live.events, keyed by `key`.",
+  "_note": "SCRIPTED DEMO RUN for the Workspace run tab. Nothing here is measured or computed from the user's files: it is the board's example sequence (14 events, 800 ms apart) with all five agents working. `tok` is a scripted token count shown as 'Example'. The Seoul station names, figures, row counts and file names in messages (workspace.live.events) are INVENTED PLACEHOLDERS. Event text lives in messages/*.json under workspace.live.events, keyed by `key`.",
   "records": {
     "answered": [
       {"agent": "owl", "kind": "say", "state": "working", "key": "plan", "tok": 1240, "bubble": "owlSplit"},

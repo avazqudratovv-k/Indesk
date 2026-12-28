@@ -65,7 +65,7 @@ def make_world(
         if status is RunStatus.FINISHED:
             values["outcome"] = "answered"
         run = make_run(db, owner, **values)
-        for index, up in enumerate(ups):  # one subject per run, the rest sources (DECISIONS #169)
+        for index, up in enumerate(ups):  # one subject per run, the rest sources
             make_run_file(db, run, up, role="subject" if index == 0 else "source")
         if created_ago:
             run.created_at = clock.utcnow() - timedelta(seconds=created_ago)

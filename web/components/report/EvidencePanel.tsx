@@ -16,7 +16,7 @@ const kindColor: Record<string, string> = {
 };
 
 // The evidence behind a claim: kind, title, text, then whatever the payload holds (code, rows, quote) and the source line.
-// `aside` is the board's right-hand panel (desktop); `inline` opens under a claim on phones (not on the board, DECISIONS).
+// `aside` is the board's right-hand panel (desktop); `inline` opens under a claim on phones (not on the board).
 // The source line of a real item is "file · page · similarity". The file name wraps; every later segment stays on one line,
 // so "p. 4" and "4쪽" never split between the number and the word.
 function metaSegments(source: string) {

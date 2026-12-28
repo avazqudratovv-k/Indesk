@@ -21,7 +21,7 @@ export function clampRuns(value: number, runs: CustomPlanOffer["runs"]): number 
 }
 
 // Custom plan price in won: runs x the per-run price, never below the minimum.
-// Pure and display-only. The real price is decided on the server (DATA.md: POST /api/plans/custom/quote).
+// Pure and display-only. The real price is decided on the server (POST /api/plans/custom/quote).
 export function quoteCustomPlan(runsValue: number, offer: CustomPlanOffer): CustomQuote {
   const runs = clampRuns(runsValue, offer.runs);
   const base = Math.round(runs * offer.per_run);

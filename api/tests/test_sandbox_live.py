@@ -204,7 +204,7 @@ result = out
 
 
 def test_the_sandbox_has_no_parse_route() -> None:
-    """PDF parsing is the parser container's job (P14a); the sandbox serves /run only."""
+    """PDF parsing is the parser container's job; the sandbox serves /run only."""
     body = json.dumps(
         {"job_id": str(uuid.uuid4()), "pdf_b64": "JVBERg==", "max_pages": 1, "max_chars": 1}
     )
