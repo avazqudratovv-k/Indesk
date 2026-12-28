@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { workspaceHref } from "./agents";
+import { exampleHref } from "./agents";
 import section from "./HomeSection.module.css";
 import styles from "./HomeClosing.module.css";
 
@@ -16,7 +16,7 @@ export default function HomeClosing() {
           <p className={styles.body}>{t("body")}</p>
         </div>
         <div className={styles.actions}>
-          <Link className={styles.primary} href={workspaceHref}>
+          <Link className={styles.primary} href={exampleHref}>
             {t("tryDemo")}
           </Link>
           <Link className={styles.secondary} href="/plans">

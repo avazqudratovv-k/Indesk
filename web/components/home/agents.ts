@@ -15,6 +15,5 @@ export const agentBuilt: Record<AgentId, boolean> = { owl: true, chameleon: fals
 
 export const agentPlate: Record<AgentId, string> = { owl: "I", chameleon: "II", beaver: "III", hound: "IV", cat: "V" };
 
-// "Try with an example" opens the public example from GET /api/example. Check and Compare have no example yet.
+// Every "Try an example" link opens the public example from GET /api/example. Check and Compare have no example yet.
 export const exampleHref = "/reports/example";
-export const workspaceHref = "/workspace";

@@ -100,7 +100,7 @@ Counts are from the last full run.
   ```
   docker compose run --rm --build api sh -c "ruff check . && ruff format --check . && mypy . && pytest -q"
   ```
-- Web, 560 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
+- Web, 562 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
 - Sandbox, 21 tests. These need the sandbox service in test mode (see `api/README.md`):
   ```
   docker compose -f compose.yaml -f compose.sandbox-test.yaml up -d --build sandbox
