@@ -25,6 +25,7 @@ export const knownCodes = [
   "DAILY_CAP_USER",
   "DAILY_CAP_GLOBAL",
   "QUOTA_EXHAUSTED",
+  "GUEST_LIMIT",
   "NOT_RETRYABLE",
   "MODEL_UNAVAILABLE",
   "RUN_ACTIVE",

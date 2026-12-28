@@ -31,6 +31,7 @@ from app.core.enums import (
     UploadStatus,
 )
 from app.core.errors import AppError, ErrorCode
+from app.core.guests import is_guest
 from app.db.models import AuditLog, Run, RunFile, Upload, User
 from app.runs import not_answerable, quota, store
 from app.runs.lang import detect_lang
@@ -129,8 +130,10 @@ def _admit(db: Session, limits: Limits, user: User, now: datetime) -> None:
     """The run-level gates, in order: the Free plan's total free runs, the daily run caps (user,
     then site), then a look at the model-call caps. Nothing is written unless all pass; the slot
     taken here is committed with the run itself, and given back if the run ends busy or capped."""
-    if user.plan == Plan.FREE and quota.free_runs_used(db, user.id) >= limits.free_runs:
-        _refuse(db, 403, ErrorCode.QUOTA_EXHAUSTED)
+    guest = is_guest(user.email)
+    free_runs = limits.guest_free_runs if guest else limits.free_runs
+    if user.plan == Plan.FREE and quota.free_runs_used(db, user.id) >= free_runs:
+        _refuse(db, 403, ErrorCode.GUEST_LIMIT if guest else ErrorCode.QUOTA_EXHAUSTED)
     day = clock.quota_day(now)
     reserved = quota.reserve_run(
         db,
@@ -143,6 +146,8 @@ def _admit(db: Session, limits: Limits, user: User, now: datetime) -> None:
         _refuse(db, 429, ErrorCode.DAILY_CAP_USER)
     if reserved is CapDecision.GLOBAL_CAP:
         _refuse(db, 429, ErrorCode.DAILY_CAP_GLOBAL)
+    if guest and quota.guest_runs_today(db, day) > limits.guest_daily_runs:  # this run included
+        _refuse(db, 429, ErrorCode.GUEST_LIMIT)
     calls = quota.calls_cap_reached(
         db,
         user_id=user.id,

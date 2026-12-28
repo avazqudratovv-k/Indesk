@@ -12,6 +12,8 @@ from app.core.errors import AppError, ErrorCode
 logger = logging.getLogger("indesk.ratelimit")
 
 SIGNUP_LIMIT, SIGNUP_WINDOW = 5, 60 * 60  # per client IP
+GUEST_LIMIT, GUEST_WINDOW = 5, 60 * 60  # guest accounts, per client IP
+GUEST_SITE_LIMIT, GUEST_SITE_WINDOW = 200, 24 * 60 * 60  # guest accounts, whole site
 LOGIN_LIMIT, LOGIN_WINDOW = 10, 15 * 60  # per client IP + email
 FORGOT_IP_LIMIT, FORGOT_IP_WINDOW = 10, 60 * 60  # password forgot, per client IP
 FORGOT_EMAIL_LIMIT, FORGOT_EMAIL_WINDOW = 3, 60 * 60  # per hashed email, account or not

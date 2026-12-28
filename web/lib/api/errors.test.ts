@@ -48,6 +48,7 @@ describe("quota codes", () => {
     [422, "TOO_MANY_FILES"],
     [409, "UPLOAD_IN_USE"],
     [403, "QUOTA_EXHAUSTED"],
+    [403, "GUEST_LIMIT"],
     [429, "DAILY_CAP_USER"],
     [429, "DAILY_CAP_GLOBAL"],
     [409, "RUN_ACTIVE"],

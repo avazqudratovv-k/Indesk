@@ -39,6 +39,13 @@ class SignupRequest(BaseModel):
     lang: Annotated[str | None, Field(default=None, max_length=16)]
 
 
+class GuestRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # The language of the guest's name and account; anything but ko is en.
+    lang: Annotated[str | None, Field(default=None, max_length=16)]
+
+
 class LoginRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

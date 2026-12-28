@@ -64,6 +64,8 @@ class Limits(BaseModel):
     daily_runs_per_user: PositiveInt
     daily_runs_global: PositiveInt
     free_runs: NonNegativeInt
+    guest_free_runs: NonNegativeInt
+    guest_daily_runs: NonNegativeInt
     # Ask agents.
     profile_sample_rows: PositiveInt
     profile_sample_columns: PositiveInt
@@ -164,6 +166,8 @@ class Settings(BaseSettings):
     allowed_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
     # Comma-separated IPs or CIDRs of reverse proxies whose X-Forwarded-For is believed.
     trusted_proxies: Annotated[list[str], NoDecode] = []
+    # Comma-separated. Accounts that may open /admin once their address is verified. Empty: nobody.
+    admin_emails: Annotated[list[str], NoDecode] = []
     # Where the sandbox service listens (only the worker shares a network with it).
     sandbox_url: str = "http://sandbox:8080"
     parser_url: str = "http://parser:8080"  # the PDF parser service; not the sandbox
@@ -218,10 +222,15 @@ class Settings(BaseSettings):
             raise ValueError("unsafe production settings: " + "; ".join(problems))
         return self
 
-    @field_validator("allowed_origins", "trusted_proxies", mode="before")
+    @field_validator("allowed_origins", "trusted_proxies", "admin_emails", mode="before")
     @classmethod
     def _comma_list(cls, value: object) -> object:
         return _split_commas(value)
+
+    @field_validator("admin_emails")
+    @classmethod
+    def _admin_emails_lowercase(cls, value: list[str]) -> list[str]:
+        return [email.lower() for email in value]
 
     @field_validator("app_base_url")
     @classmethod

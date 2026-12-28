@@ -3,7 +3,7 @@ import { SESSION_MAX_SECONDS } from "@/lib/limits";
 // One-shot notices after a sign-in change ("Welcome back", "You are logged out", "Your session ended"). A notice sits in
 // sessionStorage under ONE key until the NoticeHost reads and deletes it, so a reload never shows it twice. Nothing here
 // is a secret: it holds a kind, a display name or a flag, never a token.
-export type Notice = { kind: "welcome"; name: string } | { kind: "loggedOut" } | { kind: "sessionEnded"; sixHours: boolean } | { kind: "passwordChanged" };
+export type Notice = { kind: "welcome"; name: string } | { kind: "loggedOut" } | { kind: "sessionEnded"; sixHours: boolean } | { kind: "passwordChanged" } | { kind: "guestUnavailable" };
 
 export type NoticeStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -43,6 +43,7 @@ function parseNotice(value: unknown): Notice | null {
   if (data.kind === "welcome") return { kind: "welcome", name: typeof data.name === "string" ? data.name.slice(0, maxNameChars) : "" };
   if (data.kind === "loggedOut") return { kind: "loggedOut" };
   if (data.kind === "passwordChanged") return { kind: "passwordChanged" };
+  if (data.kind === "guestUnavailable") return { kind: "guestUnavailable" };
   if (data.kind === "sessionEnded") return { kind: "sessionEnded", sixHours: data.sixHours === true };
   return null;
 }
@@ -103,7 +104,7 @@ export function sessionEndedNotice(loginAt: number | null, now: number): Notice 
   return { kind: "sessionEnded", sixHours: sessionEndedAfterLimit(loginAt, now) };
 }
 
-export type NoticeMessage = { key: "welcome" | "welcomeNoName" | "loggedOut" | "passwordChanged" | "sessionEndedHours" | "sessionEnded"; values?: { name?: string; hours?: number } };
+export type NoticeMessage = { key: "welcome" | "welcomeNoName" | "loggedOut" | "passwordChanged" | "guestUnavailable" | "sessionEndedHours" | "sessionEnded"; values?: { name?: string; hours?: number } };
 
 export function noticeMessage(notice: Notice): NoticeMessage {
   if (notice.kind === "welcome") {
@@ -112,5 +113,6 @@ export function noticeMessage(notice: Notice): NoticeMessage {
   }
   if (notice.kind === "loggedOut") return { key: "loggedOut" };
   if (notice.kind === "passwordChanged") return { key: "passwordChanged" };
+  if (notice.kind === "guestUnavailable") return { key: "guestUnavailable" };
   return notice.sixHours ? { key: "sessionEndedHours", values: { hours: SESSION_MAX_SECONDS / 3600 } } : { key: "sessionEnded" };
 }

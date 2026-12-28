@@ -49,6 +49,7 @@ ENV_ALLOW_LIST: dict[str, set[str]] = {
     "EMAIL_FROM": {"worker"},
     "APP_BASE_URL": {"api", "worker", "scheduler"},  # the x-api-env anchor
     "EMAIL_VERIFICATION_REQUIRED": {"api", "worker", "scheduler"},
+    "ADMIN_EMAILS": {"api", "worker", "scheduler"},
 }
 
 

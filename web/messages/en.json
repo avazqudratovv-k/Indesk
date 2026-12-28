@@ -21,6 +21,7 @@
     "sessionEndedHours": "Your session ended after {hours, plural, one {# hour} other {# hours}}. Please log in again.",
     "sessionEnded": "Your session ended. Please log in again.",
     "close": "Close",
+    "guestUnavailable": "Guest access isn't available right now. Try again later, or sign up for free.",
     "passwordChanged": "Your password was changed. Log in with the new one."
   },
   "tabBar": {
@@ -48,8 +49,7 @@
       "title": "Answers from your files, with proof.",
       "lede": "Upload one CSV or one PDF and ask a question. Three agents work on it: they plan, then calculate or search, then check. Every claim in the report is marked verified or not.",
       "tryDemo": "Try an example",
-      "signUp": "Sign up free",
-      "note": "Free runs · no card needed"
+      "note": "No email or card needed"
     },
     "film": {
       "label": "Sample animation",
@@ -302,7 +302,12 @@
       "Code runs in a sandbox with no internet",
       "Payments are simulated for now and under development"
     ],
-    "forgotLink": "Forgot password?"
+    "forgotLink": "Forgot password?",
+    "guest": {
+      "cta": "Try as guest",
+      "submitting": "Opening…",
+      "hint": "No email needed. One free analysis."
+    }
   },
   "plans": {
     "title": "Plans and usage",
@@ -1334,6 +1339,7 @@
     "DAILY_CAP_USER": "You've reached today's limit. It resets at midnight UTC (9 a.m. in Seoul). This didn't use one of your free runs.",
     "DAILY_CAP_GLOBAL": "Indesk has reached its limit for today. Please try again tomorrow. This didn't use one of your free runs.",
     "QUOTA_EXHAUSTED": "You've used all your free runs. Payments are only simulated for now (under development), so this account can't run more.",
+    "GUEST_LIMIT": "Guest access has no analyses left right now. Log out and sign up for free to run your own.",
     "NOT_RETRYABLE": "This cannot be retried.",
     "MODEL_UNAVAILABLE": "The AI service isn't available right now. Try again later.",
     "RUN_ACTIVE": "You already have a run in progress.",
@@ -1394,5 +1400,29 @@
       "logIn": "Log in to get a new link"
     },
     "gate": "Confirm your email to run an analysis. We sent you a link."
+  },
+  "admin": {
+    "title": "Visitors",
+    "sub": "Who used Indesk and when. Your own account is not included.",
+    "times": "Times are shown in your time zone.",
+    "guests": "Guests",
+    "members": "Sign-ups",
+    "runs": "Analyses",
+    "day": "Last 24 hours",
+    "week": "Last 7 days",
+    "total": "Total",
+    "listTitle": "Latest visitors",
+    "listNote": "The 100 most recent. Files and questions stay private.",
+    "empty": "Nobody has visited yet.",
+    "name": "Visitor",
+    "kind": "Type",
+    "first": "First visit",
+    "last": "Last active",
+    "files": "Files",
+    "kindGuest": "Guest",
+    "kindMember": "Member",
+    "refresh": "Refresh",
+    "loadError": "Could not load the visitors.",
+    "retry": "Try again"
   }
 }

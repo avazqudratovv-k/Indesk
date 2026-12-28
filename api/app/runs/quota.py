@@ -17,7 +17,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.enums import CapDecision, UsageKind
-from app.db.models import UsageDaily, UsageEvent
+from app.core.guests import GUEST_EMAIL_LIKE
+from app.db.models import UsageDaily, UsageEvent, User
 
 GLOBAL_SCOPE = "global"
 
@@ -72,6 +73,17 @@ def reserve_run(
     if not _bump_runs(db, day=day, scope=GLOBAL_SCOPE, user_id=None, cap=per_day):
         return CapDecision.GLOBAL_CAP
     return CapDecision.RESERVED
+
+
+def guest_runs_today(db: Session, day: date) -> int:
+    """Runs of all guest accounts on this day. Exact only after reserve_run: its lock on the global
+    row makes concurrent admissions wait for each other until they commit."""
+    total = db.scalar(
+        select(func.coalesce(func.sum(UsageDaily.runs), 0))
+        .join(User, User.id == UsageDaily.user_id)
+        .where(UsageDaily.day == day, User.email.like(GUEST_EMAIL_LIKE))
+    )
+    return int(total or 0)
 
 
 def release_run(db: Session, *, user_id: uuid.UUID, day: date) -> None:

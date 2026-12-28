@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.core import clock
 from app.core.enums import EmailTokenPurpose, Lang
 from app.core.errors import AppError, ErrorCode
+from app.core.guests import is_guest, new_guest_email
 from app.core.security import (
     create_access_token,
     dummy_hash,
@@ -33,6 +34,7 @@ HANDLE_ATTEMPTS = 5
 SLUG_MAX = 20  # slug + "-" + 6 hex stays within the 30-character handle limit
 
 AUDIT_SIGNUP = "signup"
+AUDIT_GUEST = "guest"
 AUDIT_LOGIN = "login"
 AUDIT_LOGIN_FAILED = "login_failed"
 AUDIT_REFRESH_REUSE = "refresh_reuse"
@@ -153,6 +155,23 @@ def signup(
     return issued
 
 
+def guest_login(
+    db: Session, secret: str, session_max: timedelta, *, ip_hash: str, lang: str | None = None
+) -> IssuedSession:
+    """A new account for one visitor, so guests never see each other's files. Its password is
+    random and told to nobody, so the account ends with its session."""
+    language = mail_lang(lang)
+    number = secrets.token_hex(2)
+    name = f"게스트 {number}" if language == Lang.KO.value else f"Guest {number}"
+    password_hash = hash_password(secrets.token_urlsafe(32))
+    user = _insert_user(db, new_guest_email(), password_hash, name, language)
+    user.email_verified_at = clock.utcnow()  # there is no mailbox to confirm
+    issued = _issue(db, user, secret, session_max)
+    _audit(db, AUDIT_GUEST, user.id, ip_hash)
+    db.commit()
+    return issued
+
+
 def login(
     db: Session, secret: str, session_max: timedelta, *, email: str, password: str, ip_hash: str
 ) -> IssuedSession:
@@ -252,7 +271,7 @@ def issue_token(db: Session, user: User, purpose: EmailTokenPurpose) -> tuple[st
 def create_reset_token(db: Session, email: str) -> tuple[User, str, EmailToken] | None:
     """For an existing, not deleted account: a new reset token. None otherwise."""
     user = db.scalar(select(User).where(User.email == email, User.deleted_at.is_(None)))
-    if user is None:
+    if user is None or is_guest(user.email):  # a guest address has no mailbox
         return None
     token, row = issue_token(db, user, EmailTokenPurpose.RESET)
     return user, token, row

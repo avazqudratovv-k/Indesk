@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import GuestButton from "@/components/auth/GuestButton";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import FilmStage from "./FilmStage";
@@ -33,9 +34,7 @@ export default function HomeHero() {
                 </svg>
               </Button>
               <HideWhenSignedIn>
-                <Button href="/signup" size="lg">
-                  {t("signUp")}
-                </Button>
+                <GuestButton size="lg" />
               </HideWhenSignedIn>
             </div>
             <HideWhenSignedIn>

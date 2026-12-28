@@ -126,6 +126,30 @@
   white-space: nowrap;
 }
 
+/* Log in / Sign up: one group, so the guest button beside it stands out. */
+.pair {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mute);
+}
+
+.pair .link {
+  padding: 0 8px;
+  color: var(--ink);
+}
+
+/* Needs a wide bar; below this width the home page and the login page carry the button. */
+.right .guest {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .right .guest {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+}
+
 /* Signed-in name: in the nav link style, desktop only, cut off with an ellipsis. */
 .who {
   display: none;

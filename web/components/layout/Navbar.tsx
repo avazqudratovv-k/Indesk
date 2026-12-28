@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import Button from "@/components/ui/Button";
+import GuestButton from "@/components/auth/GuestButton";
 import { useLogout } from "@/hooks/use-logout";
 import { useSession } from "@/hooks/use-session";
 import AccountLink from "./AccountLink";
@@ -57,15 +57,17 @@ export default function Navbar() {
         <div className={styles.right}>
           <LanguageSwitch />
           <ThemeToggle />
-          {/* The slot is as wide as the wider answer (Log in + Sign up, or name + Log out) in every state, so the bar
+          {/* The slot is as wide as the wider answer (Log in / Sign up and the guest button, or name + Log out) in every state, so the bar
               does not move when the session becomes known. The two invisible layers only hold the room; they are hidden
               from everyone and cannot be focused. */}
           <span className={styles.slot}>
             <span className={styles.ghost} aria-hidden="true" inert>
-              <span className={`${styles.link} ${styles.login}`}>{t("login")}</span>
-              <Button variant="primary" size="sm" tabIndex={-1}>
-                {t("signup")}
-              </Button>
+              <span className={styles.pair}>
+                <span className={styles.link}>{t("login")}</span>
+                <span>/</span>
+                <span className={styles.link}>{t("signup")}</span>
+              </span>
+              <GuestButton variant="primary" size="sm" className={styles.guest} />
             </span>
             <span className={styles.ghost} aria-hidden="true" inert>
               <span className={`${styles.link} ${styles.who}`}>WWWWWWWW</span>
@@ -81,12 +83,16 @@ export default function Navbar() {
                 </>
               ) : (
                 <>
-                  <Link href="/login" className={`${styles.link} ${styles.login} ${authHidden}`}>
-                    {t("login")}
-                  </Link>
-                  <Button href="/signup" variant="primary" size="sm" className={authHidden}>
-                    {t("signup")}
-                  </Button>
+                  <span className={`${styles.pair} ${authHidden}`}>
+                    <Link href="/login" className={styles.link}>
+                      {t("login")}
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                    <Link href="/signup" className={styles.link}>
+                      {t("signup")}
+                    </Link>
+                  </span>
+                  <GuestButton variant="primary" size="sm" className={styles.guest} />
                 </>
               )}
             </span>

@@ -16,6 +16,11 @@ export function login(input: { email: string; password: string }): Promise<User>
   return apiClient().request<User>("/api/auth/login", { ...noRefresh, method: "POST", json: input });
 }
 
+// A new account for this visitor only; the server names it and signs it in.
+export function guestLogin(lang: "en" | "ko"): Promise<User> {
+  return apiClient().request<User>("/api/auth/guest", { ...noRefresh, method: "POST", json: { lang } });
+}
+
 export function logout(): Promise<undefined> {
   return apiClient().request("/api/auth/logout", { ...noRefresh, method: "POST" });
 }

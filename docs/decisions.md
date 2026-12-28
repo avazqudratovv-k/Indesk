@@ -16,6 +16,7 @@ The main choices behind Indesk and why they were made.
 | **PostgreSQL stores rows, vectors and keywords** | One database is simpler to run than adding a separate vector store. |
 | **Live progress uses server-sent events read from the database** | A reload or lost connection continues from the last step. |
 | **Short access tokens with rotating refresh tokens** | Reusing an old refresh token ends the whole session, which exposes a stolen one. |
+| **Every guest gets a separate account with small limits** | Visitors can try the real product with one click, cannot see each other's files, and cannot use up the budget. |
 | **The public example is a saved real run** | Anyone can see a finished report without an account and without costing an AI call. |
 
 ## Known trade-offs

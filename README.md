@@ -65,7 +65,7 @@ flowchart LR
 - A question about data the file does not have can still be answered using other columns. The first sentence of the answer says so.
 - Vision agent (Chameleon): roadmap, not built yet.
 - Check a document and Compare are not built; they say "Not available yet".
-- A free account gets 3 runs in total, not per month.
+- A free account gets 3 runs in total, not per month. A guest ("Try as guest") gets 1, and all guests share 20 a day.
 - Cat marks a claim it cannot verify as unverified instead of claiming proof. A claim is shown as verified only when the code checked it against the file.
 - No self-service account deletion yet.
 
@@ -89,11 +89,11 @@ Logs: `docker compose logs -f api worker`. Stop (keeps the database): `docker co
 
 ## Tests
 Counts are from the last full run.
-- API, 1,587 tests (43 `sandbox` and `parser` tests are deselected by default). Full check:
+- API, 1,605 tests (43 `sandbox` and `parser` tests are deselected by default). Full check:
   ```
   docker compose run --rm --build api sh -c "ruff check . && ruff format --check . && mypy . && pytest -q"
   ```
-- Web, 553 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
+- Web, 560 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
 - Sandbox, 21 tests. These need the sandbox service in test mode (see `api/README.md`):
   ```
   docker compose -f compose.yaml -f compose.sandbox-test.yaml up -d --build sandbox

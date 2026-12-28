@@ -56,6 +56,7 @@ def test_error_codes_are_the_agreed_list() -> None:
         "DAILY_CAP_USER",
         "DAILY_CAP_GLOBAL",
         "QUOTA_EXHAUSTED",
+        "GUEST_LIMIT",
         "NOT_RETRYABLE",
         "MODEL_UNAVAILABLE",
         "RUN_ACTIVE",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useGuestLogin } from "@/hooks/use-guest-login";
 import { useSession, useSessionActions } from "@/hooks/use-session";
 import { ApiError, apiErrorKey, retryMinutes } from "@/lib/api/errors";
 import { login, signup as signupRequest } from "@/lib/auth/api";
@@ -40,6 +41,8 @@ export default function AuthForm({ mode, next }: { mode: AuthMode; next?: string
   const destination = safeNext(next) ?? afterAuthDefault;
   const otherPath = signup ? "/login" : "/signup";
   const otherHref = next && safeNext(next) ? `${otherPath}?next=${encodeURIComponent(safeNext(next)!)}` : otherPath;
+  const guest = useGuestLogin(destination);
+  const busy = status !== "idle" || guest.busy;
   const emailTaken = serverError?.code === "EMAIL_TAKEN";
 
   // Someone already signed in has no use for these pages.
@@ -59,7 +62,7 @@ export default function AuthForm({ mode, next }: { mode: AuthMode; next?: string
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
+    if (busy) return;
     const found = validateAuth(mode, values);
     setErrors(found);
     const order: AuthField[] = signup ? ["name", "email", "password"] : ["email", "password"];
@@ -91,7 +94,13 @@ export default function AuthForm({ mode, next }: { mode: AuthMode; next?: string
     }
   }
 
-  const busy = status === "submitting";
+  async function onGuest() {
+    if (busy) return;
+    setErrors({});
+    setServerError(null);
+    setServerError(await guest.enter());
+  }
+
   const fieldId = (field: AuthField) => `${ids}-${field}`;
   const errorId = (field: AuthField) => `${ids}-${field}-error`;
 
@@ -208,13 +217,21 @@ export default function AuthForm({ mode, next }: { mode: AuthMode; next?: string
             </Link>
           )}
         </div>
-        <button type="submit" className={styles.cta} disabled={busy || status === "done"}>
-          {busy ? t(`${mode}.submitting`) : t(`${mode}.cta`)}
+        <button type="submit" className={styles.cta} disabled={busy}>
+          {status === "submitting" ? t(`${mode}.submitting`) : t(`${mode}.cta`)}
         </button>
         <p className={styles.formError} role="alert">
           {serverError && !emailTaken ? message(serverError) : null}
         </p>
       </form>
+      <div className={styles.guest}>
+        <button type="button" className={styles.guestButton} onClick={onGuest} disabled={busy} aria-describedby={`${ids}-guest-hint`}>
+          {guest.busy ? t("guest.submitting") : t("guest.cta")}
+        </button>
+        <p id={`${ids}-guest-hint`} className={styles.guestHint}>
+          {t("guest.hint")}
+        </p>
+      </div>
       <p className={styles.switch}>
         {t(`${mode}.switchText`)}{" "}
         <Link href={otherHref} className={styles.switchLink}>

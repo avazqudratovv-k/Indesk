@@ -103,6 +103,12 @@ daily_runs_global = 150
 # Values set 2026-10-27 from Gemini Tier 1 limits; caps are a cost guard (about 150 runs/day worst case).
 free_runs = 3
 
+# The same total for a guest account ("Try as guest").
+guest_free_runs = 1
+
+# Runs per UTC day, all guests together, so guests cannot use up the site cap above.
+guest_daily_runs = 20
+
 # --- Ask agents ---
 
 # What the model sees of the CSV. The CSV is untrusted data,

@@ -17,6 +17,7 @@ from app.email.queue import EmailRequest, enqueue_email
 from app.routers.deps import AppSettings, CurrentUser, Db, IpHash, RedisDep, Secret
 from app.schemas.auth import (
     ForgotPasswordRequest,
+    GuestRequest,
     LoginRequest,
     ResetPasswordRequest,
     SignupRequest,
@@ -95,6 +96,35 @@ def signup(
         lang=body.lang,
     )
     _send_verification(db, redis, settings, issued.user)
+    set_session_cookies(
+        response, settings, issued.access_token, issued.refresh_token, issued.session_ends_at
+    )
+    return User.model_validate(issued.user)
+
+
+def guest_guard(redis: RedisDep, ip_hash: IpHash) -> str:
+    """The address first, so one visitor who is over the limit cannot use up the site's number."""
+    ratelimit.hit(redis, f"rl:guest:{ip_hash}", ratelimit.GUEST_LIMIT, ratelimit.GUEST_WINDOW)
+    ratelimit.hit(redis, "rl:guest-site", ratelimit.GUEST_SITE_LIMIT, ratelimit.GUEST_SITE_WINDOW)
+    return ip_hash
+
+
+@router.post("/guest", status_code=201, response_model=User)
+def guest(
+    body: GuestRequest,
+    response: Response,
+    db: Db,
+    settings: AppSettings,
+    secret: Secret,
+    ip_hash: Annotated[str, Depends(guest_guard)],
+) -> User:
+    issued = service.guest_login(
+        db,
+        secret,
+        timedelta(seconds=settings.session_max_seconds),
+        ip_hash=ip_hash,
+        lang=body.lang,
+    )
     set_session_cookies(
         response, settings, issued.access_token, issued.refresh_token, issued.session_ends_at
     )

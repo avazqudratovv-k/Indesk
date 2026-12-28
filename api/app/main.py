@@ -7,7 +7,7 @@ from app.core.bodylimit import MULTIPART_OVERHEAD, BodyLimitMiddleware
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.example import load_example
-from app.routers import auth, example, health, me, reports, runs, uploads, usage
+from app.routers import admin, auth, example, health, me, reports, runs, uploads, usage
 from app.routers.deps import check_write_request
 
 
@@ -42,3 +42,4 @@ app.include_router(runs.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(usage.router, prefix="/api")
 app.include_router(example.router, prefix="/api")
+app.include_router(admin.router, prefix="/api")

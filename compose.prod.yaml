@@ -27,6 +27,7 @@ x-api-env: &api-env
   RUNS_DEV_STUB: "0"
   APP_BASE_URL: ${APP_BASE_URL:?set APP_BASE_URL} # where email links point; one of ALLOWED_ORIGINS
   EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:?set EMAIL_VERIFICATION_REQUIRED} # 0 or 1
+  ADMIN_EMAILS: ${ADMIN_EMAILS?set ADMIN_EMAILS} # who may open /admin; may be empty (nobody)
 
 services:
   # Only the worker runs the model gateway (app/jobs/runs.py build_deps), so only the worker gets the Gemini key.
