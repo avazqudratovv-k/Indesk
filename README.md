@@ -2,6 +2,10 @@
 
 Upload a CSV or a PDF, ask a question, and get an answer made of checked claims with the evidence next to them. **Do not upload private or sensitive files.**
 
+| Home | Example report |
+|---|---|
+| ![Indesk home page](docs/screenshots/home.jpg) | ![Example report with verified claims](docs/screenshots/report.jpg) |
+
 ## Live demo
 - Site: https://indesk.uz
 - Sample report: https://indesk.uz/reports/example (cached example built from the public Seoul subway data; it costs no AI calls).
@@ -54,7 +58,7 @@ npm run dev
 Logs: `docker compose logs -f api worker`. Stop (keeps the database): `docker compose down`.
 
 ## Tests
-Counts are from the last run recorded in `docs/ai/STATE.md` (owner-reported); they are "as of the last run", not re-measured for this README.
+Counts are from the last full run.
 - API, 1,587 tests (43 `sandbox` and `parser` tests are deselected by default). Full check:
   ```
   docker compose run --rm --build api sh -c "ruff check . && ruff format --check . && mypy . && pytest -q"
@@ -68,13 +72,6 @@ Counts are from the last run recorded in `docs/ai/STATE.md` (owner-reported); th
 - Parser tests: `docker compose up -d --build parser`, then `docker compose run --rm --build api pytest -m parser`.
 
 ## Docs map
-- `docs/ai/SPEC.md`: what the product does.
-- `docs/ai/DATA.md`: the data model.
-- `docs/ai/ROADMAP.md`: the build order and what is done.
-- `docs/ai/STATE.md`: where the project is now; read this first.
-- `docs/ai/DECISIONS.md`: every non-obvious choice and why.
-- `docs/ai/BACKLOG.md`: bugs and ideas not done yet.
-- `docs/ai/LEARNING.md`: notes on what was learned along the way.
 - `docs/design/DESIGN.md`: design tokens, components and UI rules.
 - `docs/security/SECURITY.md`: the security plan and the status of each control.
 - `deploy/RUNBOOK.md`: how to deploy, update, back up, roll back and rotate the Gemini key.
