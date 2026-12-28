@@ -1,10 +1,16 @@
 # Indesk
 
+[![Tests](https://github.com/avazqudratovv-k/Indesk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/avazqudratovv-k/Indesk/actions/workflows/ci.yml)
+
 Upload a CSV or a PDF, ask a question, and get an answer made of checked claims with the evidence next to them. **Do not upload private or sensitive files.**
 
 | Home | Example report |
 |---|---|
 | ![Indesk home page](docs/screenshots/home.jpg) | ![Example report with verified claims](docs/screenshots/report.jpg) |
+
+## Demo
+
+![Indesk: the home page animation, then a real example report with its evidence](docs/screenshots/demo.gif)
 
 ## Live demo
 - Site: https://indesk.uz
@@ -17,6 +23,30 @@ Upload a CSV or a PDF, ask a question, and get an answer made of checked claims 
 - Sandbox service (runs generated pandas code) and parser service (reads PDFs), both isolated containers
 - Google Gemini, only through one server-side gateway
 - Docker Compose, nginx
+
+## How a question becomes a report
+
+```mermaid
+flowchart LR
+    F[CSV or PDF + question] --> O[Owl<br/>plans the run]
+    O -->|CSV| B[Beaver<br/>writes pandas code]
+    B --> S[[Sandbox<br/>no network]]
+    S --> C[Cat<br/>writes claims, code checks them]
+    O -->|PDF| H[Hound<br/>vector + keyword search]
+    H --> C
+    C --> R[Report<br/>each claim verified or flagged]
+```
+
+```mermaid
+flowchart LR
+    U[Browser] --> N[nginx] --> W[Next.js] --> A[FastAPI]
+    A --> P[(PostgreSQL<br/>+ pgvector)]
+    A --> Q[(Redis queue)] --> K[Worker<br/>runs the agents]
+    A --> X[[PDF parser]]
+    K --> P
+    K --> Y[[Sandbox]]
+    K --> G[Gemini gateway]
+```
 
 ## AI in this project
 - **One gateway, fallback chains.** All model calls go through one server-side module. Model IDs live in `api/config/models.toml`: a light chain and a main chain with 3 entries each. A timeout, error or HTTP 429 moves to the next model, within a 35 s budget per request.
@@ -63,7 +93,7 @@ Counts are from the last full run.
   ```
   docker compose run --rm --build api sh -c "ruff check . && ruff format --check . && mypy . && pytest -q"
   ```
-- Web, 527 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
+- Web, 553 tests: `npm test` in `web/` (also `npm run lint`, `npm run typecheck`, `npm run build`).
 - Sandbox, 21 tests. These need the sandbox service in test mode (see `api/README.md`):
   ```
   docker compose -f compose.yaml -f compose.sandbox-test.yaml up -d --build sandbox
@@ -72,6 +102,7 @@ Counts are from the last full run.
 - Parser tests: `docker compose up -d --build parser`, then `docker compose run --rm --build api pytest -m parser`.
 
 ## Docs map
+- `docs/decisions.md`: the key choices and why.
 - `docs/design/DESIGN.md`: design tokens, components and UI rules.
 - `docs/security/SECURITY.md`: the security plan and the status of each control.
 - `deploy/RUNBOOK.md`: how to deploy, update, back up, roll back and rotate the Gemini key.
