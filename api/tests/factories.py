@@ -146,7 +146,7 @@ def make_report(session: Session, run: Run, **kw: Any) -> Report:
         "confidence": "high",
         "verified_count": 1,
         "total_claims": 1,
-        "expires_at": NOW + timedelta(days=30),
+        "expires_at": datetime.now(UTC) + timedelta(days=30),
     }
     return add(session, Report(**{**values, **kw}))
 
